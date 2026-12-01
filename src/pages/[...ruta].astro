@@ -6,7 +6,7 @@ import Icono from '../components/Icono.astro';
 import Foto from '../components/Foto.astro';
 import { existsSync } from 'node:fs';
 import { PAGINAS, POSTS, VIEJAS } from '../lib/paginas.js';
-import { ARBOL, migas, hermanos, hijos, LINEAS, SERVICIOS, MATRIZ, SERVICIOS_MATRIZ } from '../lib/nav.js';
+import { ARBOL, temaWA, migas, hermanos, hijos, LINEAS, SERVICIOS, MATRIZ, SERVICIOS_MATRIZ } from '../lib/nav.js';
 import { u, PROD, PREVIEW, waCotizar, waOrientacion } from '../lib/site.js';
 import { slug, tc } from '../lib/util.js';
 
@@ -24,7 +24,7 @@ const esBlog = ruta === '/blog/';
 const esPost = !puente && ruta.startsWith('/blog/') && !esBlog;
 const crumbs = puente ? [] : esPost ? [{ ruta: '/', nombre: 'Inicio' }, { ruta: '/blog/', nombre: 'Blog' }, { ruta, nombre: p.h1 }] : migas(ruta, p?.h1);
 const linea = LINEAS.find((l) => ruta.startsWith(l.ruta)) || SERVICIOS.find((s) => ruta.startsWith(s.ruta));
-const tema = linea?.corto || (ruta.includes('bateria') ? 'Baterías' : '');
+const tema = temaWA(ruta) || (ruta.includes('bateria') ? 'baterías' : ''); // 2.ª auditoría 8.2: producto exacto
 const nombreCorto = ARBOL[ruta]?.nombre || p?.h1;
 const kids = puente || esBlog ? [] : hijos(ruta).map((k) => ({ ...k, resumen: PAGINAS[k.ruta]?.desc || k.resumen }));
 const bros = puente || esPost || (ARBOL[ruta]?.padre || '/') === '/' ? [] : hermanos(ruta).filter((b) => !b.ruta.startsWith('/blog/')).slice(0, 12);

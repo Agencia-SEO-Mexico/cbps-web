@@ -191,6 +191,8 @@ export const ESCRITAS = {
       ] },
       { h: 'Cómo lo hacemos', body: [
         p('Te ayudamos a identificar el modelo correcto, suministramos baterías originales y compatibles, y coordinamos contigo el reemplazo para reducir al mínimo el tiempo en que la carga queda sin respaldo de baterías. Enviamos baterías a toda la República Mexicana.'),
+        // 2.ª auditoría de CBPS (30-nov), 3.4: decir en qué condiciones la carga sigue protegida durante el cambio
+        p('Que la carga siga protegida durante el cambio depende de tu infraestructura. Con un UPS redundante (N+1), un bypass de mantenimiento con la red y la planta de emergencia disponibles, o un UPS de respaldo temporal, el banco se sustituye sin apagar los equipos. Sin esas condiciones, la carga queda alimentada directo de la red mientras dura el cambio, o el reemplazo se programa en una ventana de paro acordada contigo. Lo definimos en la visita técnica, antes de tocar el equipo.'),
         p('Trabajamos con CSB, C&D, Eaton, Kaise, Invermexa, EnerSys, Powest, Power Sonic, Yuasa y baterías CBPS, entre otras.'),
       ] },
     ],

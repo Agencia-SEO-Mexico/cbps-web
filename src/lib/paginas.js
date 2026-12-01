@@ -73,6 +73,18 @@ for (const [ruta, doc] of Object.entries(BLOG_TEXTO)) {
   p.sections = [...propias, ...delDoc, enlace];
   p.words = doc.sections.flatMap((s) => s.body).reduce((n, b) => n + [b.x || '', ...(b.items || []), ...(b.rows || []).flat()].join(' ').split(/\s+/).filter(Boolean).length, 0);
 }
+// 2.ª auditoría de CBPS (30-nov), 10.2: «99 %» con espacio también en el texto de los documentos del blog
+const pct = (s) => (typeof s === 'string' ? s.replace(/(\d) ?%/g, '$1 %') : s);
+const conPct = (b) => {
+  if (!b || typeof b !== 'object') return;
+  for (const k of ['x', 'q']) b[k] = pct(b[k]);
+  // 10.3: encabezados con «Sistema UPS trifásico»
+  if (/^h[23]$/.test(b.t) && typeof b.x === 'string') b.x = b.x.replace(/^Alimentación del UPS trifásico \(Entrada del equipo\)$/, 'Alimentación del sistema UPS trifásico (entrada del equipo)');
+  if (Array.isArray(b.items)) b.items = b.items.map(pct);
+  if (Array.isArray(b.rows)) b.rows = b.rows.map((r) => r.map(pct));
+  (b.a || []).forEach(conPct); (b.body || []).forEach(conPct);
+};
+for (const ruta of Object.keys(BLOG_TEXTO)) { const p = PAGINAS[ruta]; if (p) (p.sections || []).forEach(conPct); }
 // revisión editorial de la auditoría de CBPS (src/data/editorial.json)
 aplicarEditorial(PAGINAS);
 completarListas(PAGINAS);
@@ -95,3 +107,6 @@ export const POSTS = Object.values(PAGINAS).filter((p) => p.ruta.startsWith('/bl
 // rutas viejas -> nuevas (para las páginas puente de la vista previa)
 export const VIEJAS = {};
 for (const [ruta, f] of Object.entries(fuente)) for (const o of f.olds) if (o !== ruta) VIEJAS[o] = ruta;
+// 2.ª auditoría de CBPS (30-nov), 9.2: rutas de plantas de emergencia que existieron en esta vista previa (10 al 25-nov)
+// antes de volver a Productos; responden con puente en vez de 404
+for (const m of ['', 'cbps/', 'igsa/', 'planelec/', 'generac/']) VIEJAS[`/servicios/plantas-de-emergencia/${m}`] = `/productos/plantas-de-emergencia/${m}`;

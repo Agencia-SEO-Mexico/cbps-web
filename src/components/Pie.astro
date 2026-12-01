@@ -1,12 +1,11 @@
 ---
 import { u, NEGOCIO, waCotizar } from '../lib/site.js';
-import { LINEAS, SERVICIOS } from '../lib/nav.js';
+import { LINEAS, SERVICIOS, temaWA } from '../lib/nav.js';
 import Icono from './Icono.astro';
 const anio = 2026;
 const { ruta = '/' } = Astro.props;
-// tema del mensaje de WhatsApp según la sección (la línea de producto o el servicio en que está el visitante)
-const sec = LINEAS.find((l) => ruta.startsWith(l.ruta)) || SERVICIOS.find((s) => ruta.startsWith(s.ruta));
-const tema = sec?.corto || '';
+// tema del mensaje de WhatsApp: el producto o servicio exacto de la página (2.ª auditoría de CBPS, 8.2)
+const tema = temaWA(ruta);
 ---
 <footer class="ftr">
   <div class="wrap">

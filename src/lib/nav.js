@@ -34,7 +34,7 @@ export const LINEAS = [
       { ruta: `${BI}/baterias-de-arranque/`, nombre: 'Baterías de arranque', grupo: true, hijos: [
         { ruta: `${BI}/lth/`, nombre: 'LTH' }, { ruta: `${BI}/america/`, nombre: 'América' } ] },
       { ruta: `${BI}/baterias-de-ciclo-profundo/`, nombre: 'Baterías de ciclo profundo', grupo: true, hijos: [
-        { ruta: `${BI}/trojan/`, nombre: 'Trojan' }, { ruta: `${BI}/crown/`, nombre: 'Crown' } ], marcas: ['Trojan'] },
+        { ruta: `${BI}/trojan/`, nombre: 'Trojan' }, { ruta: `${BI}/crown/`, nombre: 'Crown' } ], marcas: ['Trojan Pase'] }, // nombre tal cual lo pidió CBPS (2.ª auditoría 4.4); CBPS confirma la denominación
     ] },
   { ruta: `${P}/aire-de-precision/`, nombre: 'Aire acondicionado de precisión', corto: 'Aire de precisión', principal: true, matriz: 'aire',
     resumen: 'Control de temperatura y humedad para sites, centros de datos y bancos de baterías: suministro, instalación y mantenimiento.',
@@ -50,11 +50,30 @@ export const LINEAS = [
     resumen: 'Protección de equipos y tableros frente a sobretensiones transitorias.',
     hijos: [ { ruta: `${P}/supresores-de-picos/industronic/`, nombre: 'Industronic' } ] },
   { ruta: `${P}/convertidores-de-frecuencia/`, nombre: 'Convertidores de frecuencia', corto: 'Convertidores', matriz: 'convertidores',
-    resumen: 'Conversión de frecuencia y control de velocidad de motores para bombeo, HVAC y procesos industriales.',
-    hijos: [ { ruta: `${P}/convertidores-de-frecuencia/abb/`, nombre: 'ABB' }, { ruta: `${P}/convertidores-de-frecuencia/industronic/`, nombre: 'Industronic' } ],
+    resumen: 'Convertidores de frecuencia de 50 a 60 Hz y de 60 a 50 Hz para equipos que requieren otra frecuencia; variadores ABB para motores.', // 2.ª auditoría 3.5
+    hijos: [ { ruta: `${P}/convertidores-de-frecuencia/abb/`, nombre: 'ABB', wa: 'variadores de frecuencia ABB' }, { ruta: `${P}/convertidores-de-frecuencia/industronic/`, nombre: 'Industronic' } ],
     marcas: ['Powest'] },
-  { ruta: `${P}/magic-battery/`, nombre: 'Magic Battery', corto: 'Magic Battery', resumen: 'Respaldo de energía sin combustible para cargas esenciales de pequeñas instalaciones.', hijos: [] },
+  { ruta: `${P}/magic-battery/`, nombre: 'Magic Battery', corto: 'Magic Battery', wa: 'Magic Battery', resumen: 'Respaldo de energía sin combustible para cargas esenciales de pequeñas instalaciones.', hijos: [] },
 ];
+// Producto o servicio exacto de la página para el mensaje precargado de WhatsApp (2.ª auditoría de CBPS, 8.2):
+// marca → «sistemas UPS Eaton», grupo → «baterías de ciclo profundo», línea → «plantas de emergencia».
+const min = (s) => (/^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+export function temaWA(ruta = '') {
+  for (const l of LINEAS) {
+    if (!ruta.startsWith(l.ruta)) continue;
+    for (const h of l.hijos || []) {
+      for (const m of h.hijos || []) if (ruta.startsWith(m.ruta)) return m.wa || `baterías ${m.nombre}`;
+      if (ruta.startsWith(h.ruta)) return h.wa || (h.grupo ? min(h.nombre) : `${min(l.nombre)} ${h.nombre}`);
+    }
+    return l.wa || min(l.nombre);
+  }
+  for (const s of SERVICIOS) {
+    if (!ruta.startsWith(s.ruta)) continue;
+    for (const h of s.hijos || []) if (ruta.startsWith(h.ruta)) return min(h.nombre);
+    return min(s.nombre);
+  }
+  return '';
+}
 // Matriz de servicios por producto (Reporte de observaciones de CBPS, 24-nov, sección 3.2), tal cual.
 export const SERVICIOS_MATRIZ = ['Flete', 'Maniobra', 'Configuración', 'Instalación', 'Arranque', 'Diagnóstico', 'Mantenimiento preventivo',
   'Mantenimiento correctivo', 'Actualización de infraestructura', 'Visitas de reconocimiento', 'Visita de levantamiento', 'Renta',

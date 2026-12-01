@@ -356,3 +356,15 @@
 /ups-industronic  /productos/ups/industronic/  301
 /ups-vertiv/  /productos/ups/vertiv/  301
 /ups-vertiv  /productos/ups/vertiv/  301
+
+# 2.ª auditoría de CBPS (30-nov), 9.2: rutas de plantas que existieron solo en la vista previa (10-25 nov)
+/servicios/plantas-de-emergencia/  /productos/plantas-de-emergencia/  301
+/servicios/plantas-de-emergencia  /productos/plantas-de-emergencia/  301
+/servicios/plantas-de-emergencia/cbps/  /productos/plantas-de-emergencia/cbps/  301
+/servicios/plantas-de-emergencia/cbps  /productos/plantas-de-emergencia/cbps/  301
+/servicios/plantas-de-emergencia/igsa/  /productos/plantas-de-emergencia/igsa/  301
+/servicios/plantas-de-emergencia/igsa  /productos/plantas-de-emergencia/igsa/  301
+/servicios/plantas-de-emergencia/planelec/  /productos/plantas-de-emergencia/planelec/  301
+/servicios/plantas-de-emergencia/planelec  /productos/plantas-de-emergencia/planelec/  301
+/servicios/plantas-de-emergencia/generac/  /productos/plantas-de-emergencia/generac/  301
+/servicios/plantas-de-emergencia/generac  /productos/plantas-de-emergencia/generac/  301

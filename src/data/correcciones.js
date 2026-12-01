@@ -109,7 +109,7 @@ export const POR_PAGINA = {
       /^Ago 27, 2024/, /^CONSEJOS TÉCNICOS$/, /^Phone$/, /^\(55\) 2171-0020$/, /^Email$/, /^javier\.galindo@cbps\.com\.mx$/, /^Dirección$/, /^Av\. Río churubusco/],
     seccionHAnula: [/^Cuidado de plantas eléctricas$/],
     reemplazos: [[/24\/70/g, '24/7']],
-    h1: 'No compres tu UPS: renta y financiamiento de UPS trifásico',
+    h1: 'No compres tu UPS: renta y financiamiento de sistemas UPS trifásicos', // 2.ª auditoría 10.3
   },
   '/promociones/': {
     bloquesFuera: [/^“Gracias a CBPS, hemos podido mantener/, /^“La renta de UPS con CBPS ha sido/, /^Monitoreo Continuo$/, /^Con tecnología de monitoreo en tiempo real/],
@@ -208,7 +208,82 @@ export const POR_PAGINA = {
       [/^En esta guía aprenderá los tipos de baterías, su funcionamiento y cómo seleccionar la adecuada para su sistema\.?$/, 'En esta guía conocerás los tipos de baterías, cómo funcionan y cómo seleccionar la adecuada para tu sistema.'],
     ],
   },
-};
+  // ---- segunda auditoría de CBPS (30-nov) ----
+  // 3.5 y mensajes del Ing. del 26 y 30-nov: la línea mostraba un VARIADOR (VFD, control de velocidad de motores) y no
+  // el CONVERTIDOR de frecuencia que vende CBPS (convertidor estático 50 ↔ 60 Hz). Se reescribe solo con datos que ya
+  // están en el sitio (ficha Industronic CFR-IND 13000); el texto definitivo sale de los folletos que enviará CBPS.
+  '/productos/convertidores-de-frecuencia/': {
+    h1: 'Convertidores de frecuencia de 60 a 50 Hz y de 50 a 60 Hz',
+    title: 'Convertidores de frecuencia de 50 a 60 Hz y de 60 a 50 Hz',
+    desc: 'Convertidores de frecuencia estáticos para alimentar equipos de 50 Hz con la red de 60 Hz, o al revés. CBPS te ayuda a elegir la capacidad en kVA.',
+    fn: (p) => {
+      const P = (x) => ({ t: 'p', x }), H = (x) => ({ t: 'h3', x }), F = (q, a) => ({ t: 'faq', q, a: [P(a)] });
+      p.sections = [
+        { h: null, body: [P('Alimenta equipos fabricados para otra frecuencia eléctrica. Un convertidor de frecuencia toma la energía de la red y entrega a la carga 50 Hz o 60 Hz, según lo que necesite el equipo.')] },
+        { h: '¿Qué es un convertidor de frecuencia?', body: [
+          { t: 'img', src: '2026_09_convertidor-de-frecuencia.webp', alt: 'Convertidor de frecuencia estático trifásico', w: 855, h: 1100 },
+          P('Es un equipo de electrónica de potencia que cambia la frecuencia de la alimentación eléctrica: por ejemplo, de 60 Hz (la frecuencia de la red en México) a 50 Hz, o de 50 Hz a 60 Hz. Convierte la corriente alterna de entrada en corriente continua y la vuelve a generar con la frecuencia y el voltaje que requiere la carga.'),
+          H('No es lo mismo que un variador de frecuencia'),
+          P('Un variador de frecuencia (también llamado VFD o variador de velocidad) alimenta un motor y cambia su frecuencia para regular la velocidad. El convertidor de frecuencia alimenta equipos o instalaciones completas con una frecuencia fija distinta a la de la red.'),
+        ] },
+        { h: '¿Dónde se utilizan los convertidores de frecuencia?', body: [
+          P('Donde hay equipos diseñados para operar a una frecuencia distinta a la de la red disponible, por ejemplo maquinaria fabricada para redes de 50 Hz que se instala en México.'),
+          H('Maquinaria CNC'), P('Equipos de control numérico que requieren condiciones eléctricas compatibles con sus especificaciones de fabricación.'),
+          H('Robótica industrial'), P('Sistemas automatizados que necesitan una alimentación eléctrica adecuada para sus componentes.'),
+          H('Equipo médico'), P('Equipamiento especializado diseñado para operar con una frecuencia determinada.'),
+          H('Telecomunicaciones e instrumentación'), P('Infraestructura y equipos de medición que requieren compatibilidad con las características de alimentación de sus equipos.'),
+          H('Edificios, centros comerciales y sistemas de seguridad'), P('Equipamiento especializado que puede requerir adaptación de frecuencia.'),
+        ] },
+        { h: 'Qué revisamos para elegir tu convertidor', body: [
+          P('La selección no se hace solo con la potencia nominal de los equipos conectados. En CBPS revisamos:'),
+          { t: 'ul', items: ['Frecuencia de entrada: 50 Hz o 60 Hz.', 'Frecuencia de salida: la que necesita tu equipo.', 'Voltaje y número de fases de la instalación.', 'Capacidad requerida, en kVA.', 'Tipo de carga y su corriente de arranque.', 'Condiciones de operación: funcionamiento continuo, simultaneidad de cargas y crecimiento.'] },
+        ] },
+        { h: 'Marcas de convertidores de frecuencia', body: [
+          P('Trabajamos con Industronic, fabricante mexicano del convertidor estático CFR-IND 13000 (de 50 a 60 Hz o de 60 a 50 Hz, de 40 a 1,200 kVA según versión y configuración), y con Powest.'),
+          { t: 'img', src: '2026_09_logo-indutronic-e1789410878615.webp', alt: 'Industronic', w: 500, h: 141 },
+          P('ABB ofrece variadores de frecuencia para control de motores. Si lo que necesitas es regular la velocidad de un motor, consulta la página de ABB.'),
+        ] },
+        { h: '¿Necesitas un convertidor de frecuencia?', body: [
+          H('Cuéntanos qué equipo necesitas alimentar'),
+          P('No necesitas tener todos los datos técnicos. Puedes compartirnos:'),
+          { t: 'ul', items: ['Frecuencia de la red disponible (50 Hz o 60 Hz).', 'Frecuencia que necesita tu equipo.', 'Voltaje y número de fases.', 'Capacidad estimada en kVA o la placa de datos del equipo.', 'Tipo de equipo o maquinaria.', 'Ciudad o ubicación.'] },
+        ] },
+      ];
+      p.faqs = [
+        F('¿Qué es un convertidor de frecuencia?', 'Es un equipo que cambia la frecuencia de la alimentación eléctrica (por ejemplo, de 60 Hz a 50 Hz) para que funcionen equipos diseñados para una red distinta.'),
+        F('¿Un convertidor de frecuencia es lo mismo que un variador de frecuencia?', 'No. El variador de frecuencia regula la velocidad de un motor cambiando la frecuencia que le entrega. El convertidor de frecuencia cambia la frecuencia de la alimentación para equipos completos. Algunos fabricantes llaman «convertidores» a sus variadores; por eso conviene confirmar qué necesitas antes de cotizar.'),
+        F('¿Cuándo necesito un convertidor de frecuencia?', 'Cuando un equipo está fabricado para una frecuencia distinta a la de tu red; por ejemplo, una máquina de 50 Hz instalada en México, donde la red es de 60 Hz.'),
+        F('¿Qué capacidades hay?', 'El convertidor Industronic CFR-IND 13000 se fabrica de 40 a 1,200 kVA, según versión y configuración.'),
+        F('¿Cómo sé qué convertidor necesito?', 'Se revisan la frecuencia de entrada y de salida, el voltaje, las fases, la capacidad en kVA, el tipo de carga y su corriente de arranque.'),
+        F('¿CBPS me puede ayudar a seleccionar el convertidor?', 'Sí. Compártenos la placa de datos de tus equipos y la frecuencia de tu red y te orientamos.'),
+      ];
+      p.sections.push({ h: 'Preguntas frecuentes sobre convertidores de frecuencia', body: p.faqs });
+    },
+  },
+  // ABB: los ACS180/580/880, ACH580 y ACQ580 son variadores (drives) para motores; ABB los llama «convertidores».
+  '/productos/convertidores-de-frecuencia/abb/': {
+    h1: 'Variadores de frecuencia ABB para control de motores',
+    title: 'Variadores de frecuencia ABB para control de motores',
+    desc: 'Variadores de frecuencia ABB (ACS180, ACS580, ACS880, ACH580 y ACQ580) para regular la velocidad de motores. CBPS te ayuda a elegir la familia.',
+    reemplazos: [
+      [/convertidores de frecuencia de baja tensión/g, 'variadores de frecuencia de baja tensión'],
+      [/\bConvertidores de frecuencia ABB\b/g, 'Variadores de frecuencia ABB'], [/\bconvertidores de frecuencia ABB\b/g, 'variadores de frecuencia ABB'],
+      [/\bconvertidor de frecuencia ABB\b/g, 'variador de frecuencia ABB'], [/\bConvertidores para\b/g, 'Variadores para'], [/\bConvertidores (industriales|de propósito)/g, 'Variadores $1'],
+      [/\bconvertidores ABB\b/g, 'variadores ABB'], [/\bconvertidor ABB\b/g, 'variador ABB'], [/\bconvertidores de propósito general\b/g, 'variadores de propósito general'],
+      [/\bmi convertidor\b/g, 'mi variador'], [/\bdel convertidor\b/g, 'del variador'], [/\bel convertidor\b/g, 'el variador'], [/\bde convertidor\b/g, 'de variador'],
+    ],
+    fn: (p) => {
+      const s = p.sections.find((x) => /soluciones para diferentes aplicaciones$/i.test(x.h || ''));
+      if (s) s.body.push({ t: 'p', x: 'ABB llama a estos equipos «convertidores de frecuencia»; técnicamente son variadores: regulan la velocidad de un motor. Si lo que necesitas es cambiar la frecuencia de la red (de 60 a 50 Hz o al revés) para alimentar un equipo, consulta el convertidor Industronic CFR-IND 13000.' });
+    },
+  },
+  '/productos/convertidores-de-frecuencia/industronic/': {
+    // FAQ: el término correcto es «variador de frecuencia» (o de velocidad), igual que en la línea
+    reemplazos: [[/^¿Es lo mismo que un variador de velocidad\?$/, '¿Es lo mismo que un variador de frecuencia?'], [/^No\. Un variador de velocidad regula/, 'No. Un variador de frecuencia (o de velocidad) regula']],
+  },
+  // 10.3: «UPS trifásico» en encabezados → «Sistema UPS trifásico»
+  '/productos/ups/abb/': { reemplazos: [[/^UPS trifásico compacto/, 'Sistema UPS trifásico compacto'], [/^UPS trifásico para cargas críticas/, 'Sistema UPS trifásico para cargas críticas']] },
+  '/productos/ups/eaton/': { reemplazos: [[/^UPS trifásico para infraestructura crítica$/, 'Sistema UPS trifásico para infraestructura crítica']] },};
 
 // los títulos rescatados en MAYÚSCULAS pasan a tipo frase después (tc): también se corrigen en mayúsculas
 for (const [re, to] of [...REEMPLAZOS]) {
@@ -284,7 +359,6 @@ export const FASE2 = {
   '/productos/baterias-industriales/kaise/': { title: 'Baterías Kaise para UPS y sistemas de respaldo' },
   '/productos/baterias-industriales/powest/': { title: 'Baterías Powest para UPS y energía solar' },
   '/productos/aire-de-precision/': { desc: 'Aires acondicionados de precisión para data centers, telecomunicaciones e infraestructura crítica: control de temperatura y humedad.' },
-  '/productos/convertidores-de-frecuencia/': { desc: 'Convertidores de frecuencia para controlar motores, optimizar procesos y adaptar la velocidad a cada aplicación. Asesoría de CBPS.' },
   '/productos/ups/': { title: 'UPS industrial: respaldo y protección de energía', desc: 'UPS industrial (no break industrial) para proteger cargas críticas. Asesoría técnica y marcas como Eaton, Vertiv y ABB para elegir la solución adecuada.' },
   '/servicios/': { title: 'Servicios: mantenimiento, reparación e instalación' },
   '/servicios/instalacion-y-dimensionamiento/': { title: 'Dimensionamiento e instalación de respaldo eléctrico' },
