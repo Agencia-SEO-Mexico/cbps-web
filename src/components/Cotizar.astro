@@ -2,22 +2,26 @@
 // Formulario: valida en la página y envía a la API de leads (contrato del 12-nov). Si la API responde ok,
 // el modal confirma y deja WhatsApp; si falla, el modal ofrece WhatsApp o correo para no perder el lead.
 import { NEGOCIO, waCotizar } from '../lib/site.js';
+import { LINEAS, MATRIZ, SERVICIOS_MATRIZ } from '../lib/nav.js';
 import Icono from './Icono.astro';
 const { tema = '', ruta = '', titulo = 'Cuéntanos qué necesitas proteger', texto = 'La consulta es gratuita; ignorar una falla puede salir mucho más caro. Un ingeniero de CBPS revisa tu caso y te responde con una propuesta técnica, no con un catálogo.' } = Astro.props;
 // productos = matriz de buzones de CBPS (reporte de observaciones 6.6): cada uno tendrá su correo de gerente y de QMP
 const divisiones = ['Plantas de emergencia', 'UPS (sistemas de alimentación ininterrumpida)', 'Baterías para UPS', 'Baterías de ciclo profundo', 'Baterías de arranque', 'Tableros de transferencia', 'Convertidores de frecuencia', 'Reguladores de voltaje', 'Supresores de picos', 'Aires acondicionados de precisión', 'Magic Battery', 'Otro / no estoy seguro'];
 // tipo de solicitud: separa una compra de un mantenimiento del mismo equipo (reporte 03, observación 05)
-const tipos = ['Cotización de equipo', 'Mantenimiento preventivo o correctivo', 'Reparación o diagnóstico', 'Instalación y puesta en marcha', 'Renta', 'Reemplazo de baterías', 'Otro servicio'];
+// 2.ª auditoría de CBPS (30-nov), 5.2: el tipo de solicitud son los servicios de la matriz de CBPS (solo los que aplican a la
+// línea de la página), para que cada solicitud identifique producto Y servicio
+const lineaF = LINEAS.find((l) => l.matriz && ruta.startsWith(l.ruta));
+const tipos = ['Cotización de equipo', ...(lineaF ? MATRIZ[lineaF.matriz] : SERVICIOS_MATRIZ), 'Otro servicio'];
 // producto y tipo preseleccionados según la página (la ruta manda; sin coincidencia clara, el visitante elige)
 const POR_RUTA = [
   ['/servicios/renta-de-plantas-de-emergencia/', 'Plantas de emergencia', 'Renta'],
   ['/servicios/renta-y-financiamiento-de-ups-trifasico/', 'UPS (sistemas de alimentación ininterrumpida)', 'Renta'],
-  ['/servicios/mantenimiento/plantas-de-emergencia/', 'Plantas de emergencia', 'Mantenimiento preventivo o correctivo'],
-  ['/servicios/mantenimiento/ups/', 'UPS (sistemas de alimentación ininterrumpida)', 'Mantenimiento preventivo o correctivo'],
-  ['/servicios/mantenimiento/', '', 'Mantenimiento preventivo o correctivo'],
-  ['/servicios/instalacion-y-dimensionamiento/', 'Plantas de emergencia', 'Instalación y puesta en marcha'],
-  ['/servicios/reparacion-y-modernizacion/', 'UPS (sistemas de alimentación ininterrumpida)', 'Reparación o diagnóstico'],
-  ['/servicios/sustitucion-de-bancos-de-baterias/', 'Baterías para UPS', 'Reemplazo de baterías'],
+  ['/servicios/mantenimiento/plantas-de-emergencia/', 'Plantas de emergencia', 'Mantenimiento preventivo'],
+  ['/servicios/mantenimiento/ups/', 'UPS (sistemas de alimentación ininterrumpida)', 'Mantenimiento preventivo'],
+  ['/servicios/mantenimiento/', '', 'Mantenimiento preventivo'],
+  ['/servicios/instalacion-y-dimensionamiento/', 'Plantas de emergencia', 'Instalación'],
+  ['/servicios/reparacion-y-modernizacion/', 'UPS (sistemas de alimentación ininterrumpida)', 'Diagnóstico'],
+  ['/servicios/sustitucion-de-bancos-de-baterias/', 'Baterías para UPS', 'Reemplazo de batería'],
   ['/productos/plantas-de-emergencia/', 'Plantas de emergencia', ''],
   ['/productos/tableros-de-transferencia/', 'Tableros de transferencia', ''],
   ['/productos/ups/', 'UPS (sistemas de alimentación ininterrumpida)', ''],
@@ -81,5 +85,9 @@ const pre = fila?.[1] || '', preTipo = fila?.[2] || '';
       <p class="legal">Al enviar aceptas la <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/politica-privacidad/`}>política de privacidad</a>.</p>
       <button class="btn" type="submit">Enviar solicitud</button>
     </form>
+    <script is:inline>
+      // servicio elegido en la lista de la página (enlaces data-servicio) → queda seleccionado en el formulario
+      document.addEventListener('click', (e) => { const a = e.target.closest('[data-servicio]'); if (!a) return; const s = document.getElementById('f-tipo'); if (s && [...s.options].some((o) => o.value === a.dataset.servicio)) s.value = a.dataset.servicio; });
+    </script>
   </div>
 </section>

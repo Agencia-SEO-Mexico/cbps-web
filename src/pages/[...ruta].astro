@@ -194,8 +194,8 @@ const etiqueta = esPost ? 'Blog Electric Leaders' : esProducto ? (linea && linea
         {servLinea.length > 0 && (
           <section class="sec" aria-labelledby="mat-t">
             <h2 id="mat-t" style="font-size:var(--step-2)">Servicios para {lineaM.nombre.charAt(0).toLowerCase() + lineaM.nombre.slice(1)}</h2>
-            <p>Además del suministro del equipo, CBPS ofrece estos servicios para esta línea. Pide el que necesitas en el formulario o por WhatsApp.</p>
-            <ul class="lista-cols">{servLinea.map(({ s, r }) => <li>{r ? <a href={u(r)}>{s}</a> : s}</li>)}</ul>
+            <p>Además del suministro del equipo, CBPS ofrece estos servicios para esta línea. Cada uno se puede cotizar: pulsa «Cotizar» y el formulario queda con ese servicio elegido.</p>
+            <ul class="lista-cols serv-cot">{servLinea.map(({ s, r }) => <li>{r ? <a href={u(r)}>{s}</a> : s} · <a href="#cotizar" data-servicio={s} data-ev="cotizar-servicio" aria-label={`Cotizar ${s.toLowerCase()}`}>Cotizar</a></li>)}</ul>
           </section>
         )}
         {esPost && (p.words || 0) < 120 && (

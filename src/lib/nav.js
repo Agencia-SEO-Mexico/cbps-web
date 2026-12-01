@@ -100,7 +100,7 @@ export const SERVICIOS = [
     resumen: 'Sustitución de bancos de baterías para UPS con modelos compatibles y adecuados para cada aplicación.', hijos: [] },
   { ruta: `${S}/renta-de-plantas-de-emergencia/`, nombre: 'Renta de plantas de emergencia', corto: 'Renta de plantas',
     resumen: 'Plantas en renta para eventos, obras, mantenimientos programados y contingencias.', hijos: [] },
-  { ruta: `${S}/renta-y-financiamiento-de-ups-trifasico/`, nombre: 'Renta y financiamiento de UPS trifásico', corto: 'Renta de UPS',
+  { ruta: `${S}/renta-y-financiamiento-de-ups-trifasico/`, nombre: 'Renta y financiamiento de sistemas UPS trifásicos', corto: 'Renta de UPS', // 2.ª auditoría 10.3
     resumen: 'UPS trifásicos en renta o financiados, con instalación y soporte técnico.', hijos: [] },
 ];
 export const MENU = [
@@ -110,6 +110,24 @@ export const MENU = [
   { nombre: 'Blog', ruta: '/blog/' },
   { nombre: 'Contacto', ruta: '/contacto/' },
 ];
+// 2.ª auditoría de CBPS (30-nov), 4.11 y 9.3: cada marca que pidió CBPS tiene página propia en su línea (o en su grupo
+// de baterías), con formulario y servicios. Se arman desde `marcas`; el texto lo pone paginas.js (MARCAS_NUEVAS).
+const slugMarca = (m) => m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, '-and-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const MARCAS_NUEVAS = [];
+for (const l of LINEAS) {
+  const alta = (dueno, base, grupo) => {
+    for (const m of dueno.marcas || []) {
+      const ruta = `${base}${slugMarca(m)}/`;
+      dueno.hijos = dueno.hijos || [];
+      if (dueno.hijos.some((h) => h.ruta === ruta)) continue;
+      dueno.hijos.push({ ruta, nombre: m, nueva: true });
+      MARCAS_NUEVAS.push({ ruta, marca: m, linea: l, grupo });
+    }
+    dueno.marcas = [];
+  };
+  for (const h of l.hijos || []) if (h.grupo) alta(h, `${BI}/`, h);
+  alta(l, l.ruta, null);
+}
 // índice plano ruta -> {nombre, padre}
 export const ARBOL = {};
 const recorrer = (lista, padre) => lista.forEach((n) => { ARBOL[n.ruta] = { nombre: n.nombre, padre, resumen: n.resumen }; if (n.hijos) recorrer(n.hijos, n.ruta); });

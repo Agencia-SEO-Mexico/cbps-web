@@ -374,10 +374,15 @@ details[open]::details-content { block-size: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* burbuja flotante de WhatsApp (auditoría de CBPS, 6.1 #5). En móvil ya está la barra inferior con WhatsApp. */
+/* burbuja flotante de WhatsApp (auditoría de CBPS, 6.1 #5) */
 .wabub { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 39; display: none; align-items: center; gap: 10px; min-height: 56px; padding: 0 20px 0 16px; border-radius: 14px; background: var(--green-deep); color: #fff; text-decoration: none; font: 650 0.98rem var(--f-display); box-shadow: 0 14px 30px -12px rgba(14,34,51,0.55); transition: transform 240ms var(--ease-out), background-color 200ms ease; }
 .wabub svg { width: 26px; height: 26px; }
 .wabub:hover, .wabub:focus-visible { filter: brightness(0.92); transform: translateY(-2px); }
-@media (min-width: 1080px) { .wabub { display: inline-flex; } }
+/* 2.ª auditoría de CBPS (30-nov), 8.1: burbuja en todas las páginas y dispositivos. En celular va redonda (solo icono) encima de la barra inferior */
+.wabub { display: inline-flex; }
+@media (max-width: 1079.98px) {
+  .wabub { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); right: max(16px, env(safe-area-inset-right)); }
+  .wabub span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 .lista-cols { columns: 2 14rem; column-gap: 32px; padding-left: 1.1em; }
 .lista-cols li { break-inside: avoid; margin-bottom: 6px; }

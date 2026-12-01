@@ -2,7 +2,7 @@ import fuenteRescatada from '../data/fuente.json';
 import { corregirFuente, ajustesFinales, completarListas } from '../data/correcciones.js';
 import { ESCRITAS } from '../data/escritas.js';
 import BLOG_TEXTO from '../data/blog-texto.json';
-import { ARBOL } from './nav.js';
+import { ARBOL, MARCAS_NUEVAS } from './nav.js';
 import { aplicarEditorial } from '../data/editorial.js';
 
 // contenido rescatado + correcciones de la revisión del 12-nov (src/data/correcciones.js)
@@ -39,6 +39,45 @@ for (const [ruta, e] of Object.entries(ESCRITAS)) {
   PAGINAS[ruta] = { ruta, canon: e.canon, olds: PAGINAS[ruta]?.olds || [], title: e.title, desc: e.desc, h1: e.h1, lead: e.lead, media: null,
     sections, faqs: e.faqs, related: e.related || [], nueva: true };
 }
+// 2.ª auditoría de CBPS (30-nov), 4.11: página propia para cada marca que pidió CBPS. Sin modelos ni cifras inventadas:
+// lo que CBPS ofrece en la línea, qué datos pedimos para cotizar, fichas bajo pedido, servicios de la matriz y formulario.
+// noindex hasta que lleguen los folletos de CBPS (contenido propio de cada marca); así no compiten páginas casi iguales.
+const DATOS_COTIZAR = {
+  plantas: ['Capacidad en kW o kVA, o la lista de equipos que debe respaldar.', 'Voltaje y número de fases.', 'Uso: emergencia, respaldo continuo o renta.', 'Si ya cuentas con tablero de transferencia.', 'Espacio disponible y ubicación del proyecto.'],
+  ups: ['Capacidad en kVA o la carga que necesitas proteger.', 'Monofásico o trifásico, y voltaje.', 'Autonomía requerida.', 'Tipo de equipos conectados.', 'Ubicación del proyecto.'],
+  baterias: ['Modelo de batería o equipo donde se instalará.', 'Voltaje y capacidad (Ah).', 'Cantidad de baterías del banco.', 'Aplicación: UPS, arranque, solar o ciclo profundo.', 'Ubicación para el envío.'],
+  aire: ['Superficie del site o cuarto de equipos.', 'Carga térmica de los equipos (kW).', 'Tipo de instalación: centro de datos, telecomunicaciones o industria.', 'Ubicación del proyecto.'],
+  tableros: ['Capacidad en amperes.', 'Voltaje y número de fases.', 'Planta de emergencia a la que se conectará.', 'Ubicación del proyecto.'],
+  convertidores: ['Frecuencia de entrada y de salida (50 Hz o 60 Hz).', 'Voltaje y número de fases.', 'Capacidad en kVA.', 'Tipo de equipo que se alimentará.', 'Ubicación del proyecto.'],
+};
+const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+for (const { ruta, marca, linea, grupo } of MARCAS_NUEVAS) {
+  if (PAGINAS[ruta]) continue;
+  const prod = grupo ? `Baterías ${marca}` : `${linea.nombre} ${marca}`;
+  const P = (x) => ({ t: 'p', x }), F = (q, a) => ({ t: 'faq', q, a: [P(a)] });
+  const faqs = [
+    F(`¿CBPS vende ${minus(prod)}?`, `Sí. ${marca} es una de las marcas que maneja CBPS en ${minus(grupo ? grupo.nombre : linea.nombre)}. Te ayudamos a elegir el modelo y la capacidad para tu operación.`),
+    F(`¿Instalan y dan mantenimiento a equipos ${marca}?`, 'Sí. Los servicios disponibles para esta línea están en esta misma página; elige el que necesitas en el formulario.'),
+    F('¿Cómo pido la ficha técnica o el catálogo?', `Escríbenos el modelo ${marca} que te interesa en el formulario o por WhatsApp y te enviamos su ficha técnica.`),
+  ];
+  PAGINAS[ruta] = {
+    ruta, canon: ruta, olds: [], nueva: true, noindex: true, media: null, related: [],
+    title: prod, h1: prod,
+    desc: `${prod} con CBPS: suministro, instalación y mantenimiento. Te ayudamos a elegir el modelo y la capacidad adecuados para tus cargas críticas.`,
+    lead: `Cotiza ${minus(prod)} con CBPS. Te ayudamos a elegir el modelo adecuado para tu operación y nos encargamos de la instalación y el mantenimiento.`,
+    sections: [
+      { h: `${prod} con CBPS`, body: [
+        P(`${marca} forma parte de las marcas que CBPS maneja en ${minus(grupo ? grupo.nombre : linea.nombre)}. ${linea.resumen}`),
+        P('Antes de cotizar revisamos la carga que necesitas proteger y las condiciones de tu instalación, para proponerte el modelo correcto: ni sobrado ni insuficiente.'),
+      ] },
+      { h: 'Qué necesitamos para cotizarte', body: [{ t: 'ul', items: DATOS_COTIZAR[linea.matriz] || ['Equipo o capacidad que necesitas.', 'Aplicación.', 'Ubicación del proyecto.'] }] },
+      { h: 'Fichas técnicas y catálogos', body: [P(`Pide la ficha técnica o el catálogo ${marca} del modelo que te interesa y te lo enviamos.`)] },
+      { h: `Preguntas frecuentes sobre ${minus(prod)}`, body: faqs },
+    ],
+    faqs,
+  };
+}
+
 // ajustes de contenido sobre lo rescatado
 const fix = (x) => x.replace(/\s*\|\s*CBPS\s*$/i, '').replace(/\s*\|\s*/g, ': ').replace(/\.$/, '');
 for (const p of Object.values(PAGINAS)) p.h1 = fix(p.h1);
@@ -88,6 +127,24 @@ for (const ruta of Object.keys(BLOG_TEXTO)) { const p = PAGINAS[ruta]; if (p) (p
 // revisión editorial de la auditoría de CBPS (src/data/editorial.json)
 aplicarEditorial(PAGINAS);
 completarListas(PAGINAS);
+
+// 2.ª auditoría de CBPS (30-nov), tabla 10.2: la redacción que propuso CBPS, tal cual (va al final para que nada la pise)
+const TEXTO_CBPS = [
+  [/, bajo tu propio control\./g, ', disponible bajo demanda.'],
+  [/^Soluciones UPS para oficinas, redes, estaciones de trabajo, servidores y aplicaciones de TI\.$/, 'Soluciones UPS para oficinas, redes, estaciones de trabajo, servidores y aplicaciones de TI. Los mejores sistemas UPS.'],
+  [/^Las baterías son el componente más crítico de cualquier sistema de continuidad eléctrica y el que falla con mayor frecuencia\. Elegir el tipo correcto determina si tu operación puede continuar durante un corte\.$/,
+    'Las baterías son el componente más crítico de cualquier sistema de continuidad eléctrica y el que presenta fallas con mayor frecuencia. Elegir el tipo correcto determina si tu operación sobrevive a un corte.'],
+  [/^Son las baterías que se utilizan en los UPS \(no break\) o sistemas de alimentación ininterrumpida\.$/, 'Son las baterías que se utilizan en UPS, no-break o sistemas de alimentación ininterrumpida.'],
+  [/^La tecnología de doble conversión proporciona una alimentación controlada y estable\.$/, 'Las tecnologías de doble conversión proporcionan una alimentación controlada y estable.'],
+];
+const conCbps = (s) => (typeof s === 'string' ? TEXTO_CBPS.reduce((a, [re, to]) => a.replace(re, to), s) : s);
+const recorreCbps = (b) => {
+  if (!b || typeof b !== 'object') return;
+  for (const k of ['x', 'q', 'h']) b[k] = conCbps(b[k]);
+  if (Array.isArray(b.items)) b.items = b.items.map(conCbps);
+  (b.a || []).forEach(recorreCbps); (b.body || []).forEach(recorreCbps);
+};
+for (const p of Object.values(PAGINAS)) { p.lead = conCbps(p.lead); p.desc = conCbps(p.desc); (p.sections || []).forEach(recorreCbps); (p.faqs || []).forEach(recorreCbps); }
 
 // nombre corto para menús y migas
 for (const r of Object.keys(PAGINAS)) if (!ARBOL[r] && !r.startsWith('/blog/')) ARBOL[r] = { nombre: PAGINAS[r].h1, padre: '/' };

@@ -4,7 +4,7 @@ import Unifilar from '../components/Unifilar.astro';
 import Cotizar from '../components/Cotizar.astro';
 import Icono from '../components/Icono.astro';
 import { PAGINAS, POSTS } from '../lib/paginas.js';
-import { LINEAS, SERVICIOS } from '../lib/nav.js';
+import { LINEAS, SERVICIOS, MARCAS_NUEVAS } from '../lib/nav.js';
 import { u, waCotizar, waOrientacion, PROD } from '../lib/site.js';
 import { tc } from '../lib/util.js';
 
@@ -38,7 +38,10 @@ const marcas = [
 ];
 // logos recortados en /marcas/ (alto 96 px); la home usa /marcas/x2/ (76 px = 2× de los 38 px que se muestran)
 const LOGOS = { 'Generac': ['generac', 431], 'PLANELEC': ['planelec', 617], 'Eaton': ['eaton', 343], 'Vertiv': ['vertiv', 388], 'CyberPower': ['cyberpower', 515], 'ABB': ['abb', 250], 'Industronic': ['industronic', 392], 'Powest': ['powest', 386], 'CSB': ['csb', 180], 'C&D': ['c-and-d', 205], 'EnerSys': ['enersys', 186], 'Kaise': ['kaise', 197], 'Crown': ['crown', 126], 'STULZ': ['stulz', 205], 'HiRef': ['hiref', 461], 'VOGAR': ['vogar', 331], 'Power All': ['power-all', 269], 'RPSM': ['rpsm', 98], 'IGSA': ['igsa', 95], 'LTH': ['lth', 237], 'América': ['america', 418], 'Trojan': ['trojan', 279], 'Invermexa': ['invermexa', 621] };
-const filaA = marcas.slice(0, 12), filaB = marcas.slice(12);
+// 2.ª auditoría de CBPS (30-nov), 9.3: también las marcas nuevas, cada una con enlace a su página
+for (const m of MARCAS_NUEVAS) if (!marcas.some(([n]) => n === m.marca)) marcas.push([m.marca, m.ruta]);
+const mitad = Math.ceil(marcas.length / 2);
+const filaA = marcas.slice(0, mitad), filaB = marcas.slice(mitad);
 const problema = 'Hay operaciones donde un microcorte representa minutos de pérdida. En otras significa detener producción, comprometer información o poner en riesgo la continuidad. La diferencia entre una solución provisional y una solución diseñada para garantizar la continuidad operativa está en diseñar el sistema completo. Eso es lo que hacemos en CBPS.';
 const fecha = (iso) => iso ? new Date(iso).toLocaleDateString('es-MX', { month: 'long', year: 'numeric', timeZone: 'America/Mexico_City' }) : '';
 const recientes = POSTS.slice(0, 4);
