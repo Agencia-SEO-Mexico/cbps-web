@@ -216,6 +216,12 @@ const etiqueta = esPost ? 'Blog Electric Leaders' : esProducto ? (linea && linea
             <ul class="chips">{bros.map((b) => <li><a href={u(b.ruta)}>{b.nombre}</a></li>)}</ul>
           </section>
         )}
+        {p.enlacesR2?.length > 0 && (
+          <nav class="sec" aria-label="Relacionado">
+            <h2 style="font-size:var(--step-2)">Relacionado</h2>
+            <ul class="chips">{p.enlacesR2.map(({ ruta, texto }) => <li><a href={u(ruta)}>{texto}</a></li>)}</ul>
+          </nav>
+        )}
       </article>
       <aside class="aside" aria-label="Contacto y contenido">
         <div class="quote">

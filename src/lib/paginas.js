@@ -1,6 +1,7 @@
 import fuenteRescatada from '../data/fuente.json';
 import { corregirFuente, ajustesFinales, completarListas } from '../data/correcciones.js';
 import { ESCRITAS } from '../data/escritas.js';
+import SEO_R2 from '../data/seo-r2.json';
 import BLOG_TEXTO from '../data/blog-texto.json';
 import { ARBOL, MARCAS_NUEVAS } from './nav.js';
 import { aplicarEditorial } from '../data/editorial.js';
@@ -155,6 +156,19 @@ for (const p of Object.values(PAGINAS)) {
   const bloques = (p.sections || []).flatMap((s) => s.body || []);
   const palabras = bloques.reduce((n, b) => n + (b.x || '').split(/\s+/).filter(Boolean).length, 0);
   if (!bloques.some((b) => b.t === 'embed') && palabras < 60) p.noindex = true;
+}
+
+const hoyR2 = process.env.SEO_R2_HOY ?? new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(new Date());
+for (const { ruta, desde, title, desc, enlaces } of SEO_R2) {
+  if (desde > hoyR2) continue;
+  const p = PAGINAS[ruta];
+  if (!p) {
+    console.warn(`SEO r2: no existe la ruta ${ruta}`);
+    continue;
+  }
+  Object.assign(p, { title, desc, enlacesR2: enlaces });
 }
 
 // los artículos noindex (sin texto todavía) no se listan ni se enlazan hasta que llegue su contenido
