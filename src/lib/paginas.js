@@ -38,8 +38,8 @@ for (const [ruta, f] of Object.entries(fuente)) PAGINAS[ruta] = desdeFuente(ruta
 for (const [ruta, e] of Object.entries(ESCRITAS)) {
   const sections = e.sections.map((s) => ({ ...s, body: [...s.body] }));
   if (e.faqs?.length) sections.push({ h: 'Preguntas frecuentes', body: e.faqs });
-  PAGINAS[ruta] = { ruta, canon: e.canon, olds: PAGINAS[ruta]?.olds || [], title: e.title, desc: e.desc, h1: e.h1, lead: e.lead, media: null,
-    sections, faqs: e.faqs, related: e.related || [], nueva: true };
+  PAGINAS[ruta] = { ruta, canon: e.canon, olds: PAGINAS[ruta]?.olds || [], title: e.title, desc: e.desc, h1: e.h1, lead: e.lead, media: e.media || null,
+    sections, faqs: e.faqs, related: e.related || [], nueva: true, ...(e.noindex ? { noindex: true } : {}) };
 }
 // 2.ª auditoría de CBPS (30-nov), 4.11: página propia para cada marca que pidió CBPS. Sin modelos ni cifras inventadas:
 // lo que CBPS ofrece en la línea, qué datos pedimos para cotizar, fichas bajo pedido, servicios de la matriz y formulario.
@@ -51,11 +51,15 @@ const DATOS_COTIZAR = {
   aire: ['Superficie del site o cuarto de equipos.', 'Carga térmica de los equipos (kW).', 'Tipo de instalación: centro de datos, telecomunicaciones o industria.', 'Ubicación del proyecto.'],
   tableros: ['Capacidad en amperes.', 'Voltaje y número de fases.', 'Planta de emergencia a la que se conectará.', 'Ubicación del proyecto.'],
   convertidores: ['Frecuencia de entrada y de salida (50 Hz o 60 Hz).', 'Voltaje y número de fases.', 'Capacidad en kVA.', 'Tipo de equipo que se alimentará.', 'Ubicación del proyecto.'],
+  transformadores: ['Capacidad en kVA.', 'Voltaje de entrada y de salida.', 'Número de fases.', 'Instalación interior o a la intemperie.', 'Ubicación del proyecto.'],
+  tableros_dist: ['Capacidad en amperes del interruptor principal.', 'Voltaje y número de fases.', 'Número de circuitos que necesitas.', 'Ubicación del proyecto.'],
+  tierra: ['Tipo de instalación: industria, telecomunicaciones, comercio o vivienda.', 'Equipos que necesitas proteger.', 'Si ya cuentas con un sistema de tierra o de pararrayos.', 'Ubicación del proyecto.'],
 };
 const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 for (const { ruta, marca, linea, grupo } of MARCAS_NUEVAS) {
   if (PAGINAS[ruta]) continue;
-  const prod = grupo ? `Baterías ${marca}` : `${linea.nombre} ${marca}`;
+  // `grupo.sub`: sublínea con marcas propias (transformadores, tableros eléctricos), no un grupo de baterías
+  const prod = grupo?.sub ? `${grupo.nombre} ${marca}` : grupo ? `Baterías ${marca}` : `${linea.nombre} ${marca}`;
   const P = (x) => ({ t: 'p', x }), F = (q, a) => ({ t: 'faq', q, a: [P(a)] });
   const faqs = [
     F(`¿CBPS vende ${minus(prod)}?`, `Sí. ${marca} es una de las marcas que maneja CBPS en ${minus(grupo ? grupo.nombre : linea.nombre)}. Te ayudamos a elegir el modelo y la capacidad para tu operación.`),
@@ -72,7 +76,7 @@ for (const { ruta, marca, linea, grupo } of MARCAS_NUEVAS) {
         P(`${marca} forma parte de las marcas que CBPS maneja en ${minus(grupo ? grupo.nombre : linea.nombre)}. ${linea.resumen}`),
         P('Antes de cotizar revisamos la carga que necesitas proteger y las condiciones de tu instalación, para proponerte el modelo correcto: ni sobrado ni insuficiente.'),
       ] },
-      { h: 'Qué necesitamos para cotizarte', body: [{ t: 'ul', items: DATOS_COTIZAR[linea.matriz] || ['Equipo o capacidad que necesitas.', 'Aplicación.', 'Ubicación del proyecto.'] }] },
+      { h: 'Qué necesitamos para cotizarte', body: [{ t: 'ul', items: DATOS_COTIZAR[grupo?.datos || linea.matriz] ||['Equipo o capacidad que necesitas.', 'Aplicación.', 'Ubicación del proyecto.'] }] },
       { h: 'Fichas técnicas y catálogos', body: [P(`Pide la ficha técnica o el catálogo ${marca} del modelo que te interesa y te lo enviamos.`)] },
       { h: `Preguntas frecuentes sobre ${minus(prod)}`, body: faqs },
     ],
@@ -129,6 +133,9 @@ for (const ruta of Object.keys(BLOG_TEXTO)) { const p = PAGINAS[ruta]; if (p) (p
 // revisión editorial de la auditoría de CBPS (src/data/editorial.json)
 aplicarEditorial(PAGINAS);
 completarListas(PAGINAS);
+// árbol de arquitectura de CBPS (17-dic): UPS Powest sale del sitio; su ruta y la del sitio actual van a /productos/ups/
+const FUERA = { '/productos/ups/powest/': '/productos/ups/' };
+for (const r of Object.keys(FUERA)) delete PAGINAS[r];
 
 // 2.ª auditoría de CBPS (30-nov), tabla 10.2: la redacción que propuso CBPS, tal cual (va al final para que nada la pise)
 const TEXTO_CBPS = [
@@ -195,7 +202,8 @@ export const POSTS = Object.values(PAGINAS).filter((p) => p.ruta.startsWith('/bl
 
 // rutas viejas -> nuevas (para las páginas puente de la vista previa)
 export const VIEJAS = {};
-for (const [ruta, f] of Object.entries(fuente)) for (const o of f.olds) if (o !== ruta) VIEJAS[o] = ruta;
+for (const [ruta, f] of Object.entries(fuente)) for (const o of f.olds) if (o !== ruta) VIEJAS[o] = FUERA[ruta] || ruta;
+Object.assign(VIEJAS, FUERA);
 // 2.ª auditoría de CBPS (30-nov), 9.2: rutas de plantas de emergencia que existieron en esta vista previa (10 al 25-nov)
 // antes de volver a Productos; responden con puente en vez de 404
 for (const m of ['', 'cbps/', 'igsa/', 'planelec/', 'generac/']) VIEJAS[`/servicios/plantas-de-emergencia/${m}`] = `/productos/plantas-de-emergencia/${m}`;

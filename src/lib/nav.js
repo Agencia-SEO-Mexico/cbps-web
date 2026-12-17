@@ -21,8 +21,7 @@ export const LINEAS = [
       { ruta: `${P}/ups/cyberpower/`, nombre: 'CyberPower' },
       { ruta: `${P}/ups/abb/`, nombre: 'ABB' },
       { ruta: `${P}/ups/industronic/`, nombre: 'Industronic' },
-      { ruta: `${P}/ups/powest/`, nombre: 'Powest' },
-    ],
+    ], // árbol de arquitectura de CBPS (17-dic): sale UPS Powest; su ruta queda como puente a /productos/ups/
     marcas: ['Tripp Lite', 'Kenjitzu', 'Complet', 'Forza', 'APC', 'CDP', 'Smartbitt', 'Power All'] },
   { ruta: `${BI}/`, nombre: 'Baterías industriales', corto: 'Baterías', principal: true, matriz: 'baterias',
     resumen: 'Baterías para UPS, de arranque y de ciclo profundo, y sustitución de bancos completos.',
@@ -30,7 +29,7 @@ export const LINEAS = [
       { ruta: `${BI}/baterias-para-ups/`, nombre: 'Baterías para UPS (respaldo)', grupo: true, hijos: [
         { ruta: `${BI}/csb/`, nombre: 'CSB' }, { ruta: `${BI}/c-and-d/`, nombre: 'C&D' }, { ruta: `${BI}/eaton/`, nombre: 'Eaton' },
         { ruta: `${BI}/kaise/`, nombre: 'Kaise' }, { ruta: `${BI}/invermexa/`, nombre: 'Invermexa' }, { ruta: `${BI}/enersys/`, nombre: 'EnerSys' },
-        { ruta: `${BI}/powest/`, nombre: 'Powest' } ], marcas: ['CBPS', 'Power Sonic', 'Yuasa'] },
+        { ruta: `${BI}/powest/`, nombre: 'Powest' }, { ruta: `${BI}/yuvolt/`, nombre: 'Yuvolt' } ], marcas: ['CBPS', 'Power Sonic', 'Yuasa'] },
       { ruta: `${BI}/baterias-de-arranque/`, nombre: 'Baterías de arranque', grupo: true, hijos: [
         { ruta: `${BI}/lth/`, nombre: 'LTH' }, { ruta: `${BI}/america/`, nombre: 'América' } ] },
       { ruta: `${BI}/baterias-de-ciclo-profundo/`, nombre: 'Baterías de ciclo profundo', grupo: true, hijos: [
@@ -39,16 +38,31 @@ export const LINEAS = [
   { ruta: `${P}/aire-de-precision/`, nombre: 'Aire acondicionado de precisión', corto: 'Aire de precisión', principal: true, matriz: 'aire',
     resumen: 'Control de temperatura y humedad para centros de datos, salas de equipos y bancos de baterías: suministro, instalación y mantenimiento.',
     hijos: [ { ruta: `${P}/aire-de-precision/vertiv/`, nombre: 'Vertiv' }, { ruta: `${P}/aire-de-precision/stulz/`, nombre: 'STULZ' }, { ruta: `${P}/aire-de-precision/hiref/`, nombre: 'HiRef' } ],
-    marcas: ['Power All'] },
+    marcas: ['Power All', 'CBPS'] },
   { ruta: `${P}/tableros-de-transferencia/`, nombre: 'Tableros de transferencia', corto: 'Tableros', matriz: 'tableros',
     resumen: 'Transferencia automática entre la red y la planta de emergencia, sin intervención manual.', hijos: [], marcas: ['ASCO', 'ABB'] },
+  // árbol de arquitectura de CBPS (17-dic), «Potencia y distribución». `sub` = sublínea con marcas propias (como un grupo
+  // de baterías, pero con la ruta bajo la sublínea)
+  { ruta: `${P}/transformadores-y-tableros-electricos/`, nombre: 'Transformadores y tableros eléctricos', corto: 'Transformadores y tableros', matriz: 'transformadores',
+    resumen: 'Transformadores para adecuar el voltaje de tu instalación y tableros eléctricos para distribuir y proteger sus circuitos.',
+    hijos: [
+      { ruta: `${P}/transformadores-y-tableros-electricos/transformadores-electricos/`, nombre: 'Transformadores eléctricos', sub: true, datos: 'transformadores', marcas: ['Zetrak', 'Atom'] },
+      { ruta: `${P}/transformadores-y-tableros-electricos/tableros-electricos/`, nombre: 'Tableros eléctricos', sub: true, datos: 'tableros_dist', marcas: ['Square D'] },
+    ] },
   { ruta: `${P}/reguladores-de-voltaje/`, nombre: 'Reguladores de voltaje', corto: 'Reguladores', matriz: 'reguladores',
     resumen: 'Alimentación estable ante variaciones de voltaje de la red.',
     hijos: [ { ruta: `${P}/reguladores-de-voltaje/industronic/`, nombre: 'Industronic' }, { ruta: `${P}/reguladores-de-voltaje/vogar/`, nombre: 'VOGAR' },
              { ruta: `${P}/reguladores-de-voltaje/power-all/`, nombre: 'Power All' }, { ruta: `${P}/reguladores-de-voltaje/rpsm/`, nombre: 'RPSM' } ] },
   { ruta: `${P}/supresores-de-picos/`, nombre: 'Supresores de picos', corto: 'Supresores', matriz: 'supresores',
     resumen: 'Protección de equipos y tableros frente a sobretensiones transitorias.',
-    hijos: [ { ruta: `${P}/supresores-de-picos/industronic/`, nombre: 'Industronic' } ] },
+    hijos: [ { ruta: `${P}/supresores-de-picos/industronic/`, nombre: 'Industronic' } ], marcas: ['Total Ground'] },
+  // árbol de arquitectura de CBPS (17-dic), «Otras soluciones»: textos tomados de las fichas Total Ground del Drive de CBPS
+  { ruta: `${P}/sistemas-de-tierra/`, nombre: 'Sistemas de tierra', corto: 'Sistemas de tierra', matriz: 'tierra', wa: 'sistemas de tierra física',
+    resumen: 'Electrodos, acopladores y barras de unión para llevar a tierra las corrientes de falla y las descargas.',
+    hijos: [ { ruta: `${P}/sistemas-de-tierra/total-ground/`, nombre: 'Total Ground', wa: 'sistemas de tierra Total Ground' } ] },
+  { ruta: `${P}/sistemas-de-pararrayos/`, nombre: 'Sistemas de pararrayos', corto: 'Pararrayos', matriz: 'tierra',
+    resumen: 'Puntas pararrayos que captan la descarga atmosférica y la conducen a tierra.',
+    hijos: [ { ruta: `${P}/sistemas-de-pararrayos/total-ground/`, nombre: 'Total Ground', wa: 'pararrayos Total Ground' } ] },
   { ruta: `${P}/convertidores-de-frecuencia/`, nombre: 'Convertidores de frecuencia', corto: 'Convertidores', matriz: 'convertidores',
     resumen: 'Convertidores de frecuencia de 50 a 60 Hz y de 60 a 50 Hz para equipos que requieren otra frecuencia; variadores ABB para motores.', // 2.ª auditoría 3.5
     hijos: [ { ruta: `${P}/convertidores-de-frecuencia/abb/`, nombre: 'ABB', wa: 'variadores de frecuencia ABB' }, { ruta: `${P}/convertidores-de-frecuencia/industronic/`, nombre: 'Industronic' } ],
@@ -62,8 +76,8 @@ export function temaWA(ruta = '') {
   for (const l of LINEAS) {
     if (!ruta.startsWith(l.ruta)) continue;
     for (const h of l.hijos || []) {
-      for (const m of h.hijos || []) if (ruta.startsWith(m.ruta)) return m.wa || `baterías ${m.nombre}`;
-      if (ruta.startsWith(h.ruta)) return h.wa || (h.grupo ? min(h.nombre) : `${min(l.nombre)} ${h.nombre}`);
+      for (const m of h.hijos || []) if (ruta.startsWith(m.ruta)) return m.wa || (h.sub ? `${min(h.nombre)} ${m.nombre}` : `baterías ${m.nombre}`);
+      if (ruta.startsWith(h.ruta)) return h.wa || (h.grupo || h.sub ? min(h.nombre) : `${min(l.nombre)} ${h.nombre}`);
     }
     return l.wa || min(l.nombre);
   }
@@ -85,6 +99,9 @@ export const MATRIZ = {
   convertidores: SIN('Renta', 'Sustitución de baterías'), tableros: SIN('Renta', 'Sustitución de baterías'), aire: SIN('Renta', 'Sustitución de baterías'),
   reguladores: ['Flete', 'Maniobras', 'Instalación', 'Arranque', 'Diagnóstico', 'Mantenimiento preventivo', 'Mantenimiento correctivo', 'Visitas de reconocimiento', 'Visitas de levantamiento técnico', 'Desinstalación', 'Reubicación'],
   supresores: ['Flete', 'Instalación', 'Diagnóstico', 'Mantenimiento correctivo', 'Visitas de reconocimiento', 'Visitas de levantamiento técnico', 'Desinstalación', 'Reubicación'],
+  // líneas nuevas del árbol del 17-dic: propuesta a partir de líneas parecidas, CBPS la confirma
+  transformadores: SIN('Renta', 'Sustitución de baterías'),
+  tierra: ['Flete', 'Instalación', 'Diagnóstico', 'Mantenimiento preventivo', 'Mantenimiento correctivo', 'Visitas de reconocimiento', 'Visitas de levantamiento técnico', 'Desinstalación', 'Reubicación'],
 };
 export const SERVICIOS = [
   { ruta: `${S}/mantenimiento/`, nombre: 'Mantenimiento preventivo y correctivo', corto: 'Mantenimiento',
@@ -92,10 +109,14 @@ export const SERVICIOS = [
     hijos: [ { ruta: `${S}/mantenimiento/plantas-de-emergencia/`, nombre: 'Mantenimiento de plantas de emergencia' }, { ruta: `${S}/mantenimiento/ups/`, nombre: 'Mantenimiento de UPS' } ] },
   { ruta: `${S}/reparacion-y-modernizacion/`, nombre: 'Reparación y modernización', corto: 'Reparación',
     resumen: 'Diagnóstico de fallas y decisión técnica entre reparar, modernizar o sustituir el equipo.',
-    hijos: [ { ruta: `${S}/reparacion-y-modernizacion/ups/`, nombre: 'Reparación y modernización de UPS' } ] },
+    hijos: [ { ruta: `${S}/reparacion-y-modernizacion/ups/`, nombre: 'Reparación y modernización de UPS' },
+             { ruta: `${S}/reparacion-y-modernizacion/plantas-de-emergencia/`, nombre: 'Reparación y modernización de plantas de emergencia' } ] },
   { ruta: `${S}/instalacion-y-dimensionamiento/`, nombre: 'Instalación y dimensionamiento', corto: 'Instalación',
     resumen: 'Cálculo de capacidad y autonomía, instalación y puesta en marcha conforme a la normativa aplicable.',
-    hijos: [ { ruta: `${S}/instalacion-y-dimensionamiento/plantas-de-emergencia/`, nombre: 'Dimensionamiento e instalación de plantas' } ] },
+    hijos: [ { ruta: `${S}/instalacion-y-dimensionamiento/plantas-de-emergencia/`, nombre: 'Dimensionamiento e instalación de plantas' },
+             { ruta: `${S}/instalacion-y-dimensionamiento/sistemas-ups/`, nombre: 'Dimensionamiento e instalación de sistemas UPS' },
+             { ruta: `${S}/instalacion-y-dimensionamiento/transformadores-electricos/`, nombre: 'Instalación de transformadores eléctricos' },
+             { ruta: `${S}/instalacion-y-dimensionamiento/tableros-electricos/`, nombre: 'Instalación de tableros eléctricos' } ] },
   { ruta: `${S}/sustitucion-de-bancos-de-baterias/`, nombre: 'Sustitución de bancos de baterías', corto: 'Sustitución de baterías',
     resumen: 'Sustitución de bancos de baterías para UPS con modelos compatibles y adecuados para cada aplicación.', hijos: [] },
   { ruta: `${S}/renta-de-plantas-de-emergencia/`, nombre: 'Renta de plantas de emergencia', corto: 'Renta de plantas',
@@ -125,7 +146,7 @@ for (const l of LINEAS) {
     }
     dueno.marcas = [];
   };
-  for (const h of l.hijos || []) if (h.grupo) alta(h, `${BI}/`, h);
+  for (const h of l.hijos || []) if (h.grupo) alta(h, `${BI}/`, h); else if (h.sub) alta(h, h.ruta, h);
   alta(l, l.ruta, null);
 }
 // índice plano ruta -> {nombre, padre}

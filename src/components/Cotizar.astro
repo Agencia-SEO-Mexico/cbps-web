@@ -6,7 +6,7 @@ import { LINEAS, MATRIZ, SERVICIOS_MATRIZ } from '../lib/nav.js';
 import Icono from './Icono.astro';
 const { tema = '', ruta = '', titulo = 'Cuéntanos qué necesitas proteger', texto = 'La consulta es gratuita; ignorar una falla puede salir mucho más caro. Un ingeniero de CBPS revisa tu caso y te responde con una propuesta técnica, no con un catálogo.' } = Astro.props;
 // productos = matriz de buzones de CBPS (reporte de observaciones 6.6): cada uno tendrá su correo de gerente y de QMP
-const divisiones = ['Plantas de emergencia', 'UPS (sistemas de alimentación ininterrumpida)', 'Baterías para UPS', 'Baterías de ciclo profundo', 'Baterías de arranque', 'Tableros de transferencia', 'Convertidores de frecuencia', 'Reguladores de voltaje', 'Supresores de picos', 'Aires acondicionados de precisión', 'Magic Battery', 'Otro / no estoy seguro'];
+const divisiones = ['Plantas de emergencia', 'UPS (sistemas de alimentación ininterrumpida)', 'Baterías para UPS', 'Baterías de ciclo profundo', 'Baterías de arranque', 'Tableros de transferencia', 'Transformadores eléctricos', 'Tableros eléctricos', 'Convertidores de frecuencia', 'Reguladores de voltaje', 'Supresores de picos', 'Sistemas de tierra y pararrayos', 'Aires acondicionados de precisión', 'Magic Battery', 'Otro / no estoy seguro'];
 // tipo de solicitud: separa una compra de un mantenimiento del mismo equipo (reporte 03, observación 05)
 // 2.ª auditoría de CBPS (30-nov), 5.2: el tipo de solicitud son los servicios de la matriz de CBPS (solo los que aplican a la
 // línea de la página), para que cada solicitud identifique producto Y servicio
@@ -19,7 +19,11 @@ const POR_RUTA = [
   ['/servicios/mantenimiento/plantas-de-emergencia/', 'Plantas de emergencia', 'Mantenimiento preventivo'],
   ['/servicios/mantenimiento/ups/', 'UPS (sistemas de alimentación ininterrumpida)', 'Mantenimiento preventivo'],
   ['/servicios/mantenimiento/', '', 'Mantenimiento preventivo'],
+  ['/servicios/instalacion-y-dimensionamiento/sistemas-ups/', 'UPS (sistemas de alimentación ininterrumpida)', 'Instalación'],
+  ['/servicios/instalacion-y-dimensionamiento/transformadores-electricos/', 'Transformadores eléctricos', 'Instalación'],
+  ['/servicios/instalacion-y-dimensionamiento/tableros-electricos/', 'Tableros eléctricos', 'Instalación'],
   ['/servicios/instalacion-y-dimensionamiento/', 'Plantas de emergencia', 'Instalación'],
+  ['/servicios/reparacion-y-modernizacion/plantas-de-emergencia/', 'Plantas de emergencia', 'Diagnóstico'],
   ['/servicios/reparacion-y-modernizacion/', 'UPS (sistemas de alimentación ininterrumpida)', 'Diagnóstico'],
   ['/servicios/sustitucion-de-bancos-de-baterias/', 'Baterías para UPS', 'Sustitución de baterías'],
   ['/productos/plantas-de-emergencia/', 'Plantas de emergencia', ''],
@@ -37,6 +41,12 @@ const POR_RUTA = [
   ['/productos/supresores-de-picos/', 'Supresores de picos', ''],
   ['/productos/convertidores-de-frecuencia/', 'Convertidores de frecuencia', ''],
   ['/productos/magic-battery/', 'Magic Battery', ''],
+  // árbol de arquitectura de CBPS (17-dic): nombres tal como los espera la matriz de buzones del receptor (B02, B03, B09)
+  ['/productos/transformadores-y-tableros-electricos/tableros-electricos/', 'Tableros eléctricos', ''],
+  ['/productos/transformadores-y-tableros-electricos/transformadores-electricos/', 'Transformadores eléctricos', ''],
+  ['/productos/transformadores-y-tableros-electricos/', '', ''],
+  ['/productos/sistemas-de-tierra/', 'Sistemas de tierra y pararrayos', ''],
+  ['/productos/sistemas-de-pararrayos/', 'Sistemas de tierra y pararrayos', ''],
 ];
 const fila = POR_RUTA.find(([r]) => ruta.startsWith(r));
 const pre = fila?.[1] || '', preTipo = fila?.[2] || '';
