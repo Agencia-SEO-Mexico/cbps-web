@@ -1130,5 +1130,37 @@
  "2026_10_regulador-industronic-amcr-5200.webp": {
   "w": 1100,
   "h": 1100
+ },
+ "2026_04_csb-baterias-ups.webp": {
+  "w": 500,
+  "h": 333
+ },
+ "2026_08_trojan-ciclo-profundo.webp": {
+  "w": 600,
+  "h": 400
+ },
+ "2026_08_lth-baterias-arranque.webp": {
+  "w": 600,
+  "h": 400
+ },
+ "2026_08_lth-aplicaciones.webp": {
+  "w": 1050,
+  "h": 591
+ },
+ "2026_08_lth-linea.webp": {
+  "w": 1100,
+  "h": 305
+ },
+ "2026_10_supresor-industronic.webp": {
+  "w": 1100,
+  "h": 581
+ },
+ "2026_10_regulador-industrial-power-all.webp": {
+  "w": 1100,
+  "h": 619
+ },
+ "2026_07_planta-cbps-real.webp": {
+  "w": 1028,
+  "h": 642
  }
 }
