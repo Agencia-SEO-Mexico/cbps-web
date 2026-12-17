@@ -37,7 +37,7 @@ export const LINEAS = [
         { ruta: `${BI}/trojan/`, nombre: 'Trojan' }, { ruta: `${BI}/crown/`, nombre: 'Crown' } ], marcas: ['Trojan Pase'] }, // nombre tal cual lo pidió CBPS (2.ª auditoría 4.4); CBPS confirma la denominación
     ] },
   { ruta: `${P}/aire-de-precision/`, nombre: 'Aire acondicionado de precisión', corto: 'Aire de precisión', principal: true, matriz: 'aire',
-    resumen: 'Control de temperatura y humedad para sites, centros de datos y bancos de baterías: suministro, instalación y mantenimiento.',
+    resumen: 'Control de temperatura y humedad para centros de datos, salas de equipos y bancos de baterías: suministro, instalación y mantenimiento.',
     hijos: [ { ruta: `${P}/aire-de-precision/vertiv/`, nombre: 'Vertiv' }, { ruta: `${P}/aire-de-precision/stulz/`, nombre: 'STULZ' }, { ruta: `${P}/aire-de-precision/hiref/`, nombre: 'HiRef' } ],
     marcas: ['Power All'] },
   { ruta: `${P}/tableros-de-transferencia/`, nombre: 'Tableros de transferencia', corto: 'Tableros', matriz: 'tableros',
@@ -75,16 +75,16 @@ export function temaWA(ruta = '') {
   return '';
 }
 // Matriz de servicios por producto (Reporte de observaciones de CBPS, 24-nov, sección 3.2), tal cual.
-export const SERVICIOS_MATRIZ = ['Flete', 'Maniobra', 'Configuración', 'Instalación', 'Arranque', 'Diagnóstico', 'Mantenimiento preventivo',
-  'Mantenimiento correctivo', 'Actualización de infraestructura', 'Visitas de reconocimiento', 'Visita de levantamiento', 'Renta',
-  'Capacitaciones', 'Reemplazo de batería', 'Desinstalación', 'Reubicación'];
+export const SERVICIOS_MATRIZ = ['Flete', 'Maniobras', 'Configuración', 'Instalación', 'Arranque', 'Diagnóstico', 'Mantenimiento preventivo',
+  'Mantenimiento correctivo', 'Actualización de infraestructura', 'Visitas de reconocimiento', 'Visitas de levantamiento técnico', 'Renta',
+  'Capacitaciones', 'Sustitución de baterías', 'Desinstalación', 'Reubicación'];
 const TODOS = SERVICIOS_MATRIZ, SIN = (...x) => TODOS.filter((s) => !x.includes(s));
 export const MATRIZ = {
   plantas: TODOS, ups: TODOS,
-  baterias: ['Flete', 'Maniobra', 'Instalación', 'Diagnóstico', 'Mantenimiento preventivo', 'Visitas de reconocimiento', 'Visita de levantamiento', 'Reemplazo de batería', 'Desinstalación', 'Reubicación'],
-  convertidores: SIN('Renta', 'Reemplazo de batería'), tableros: SIN('Renta', 'Reemplazo de batería'), aire: SIN('Renta', 'Reemplazo de batería'),
-  reguladores: ['Flete', 'Maniobra', 'Instalación', 'Arranque', 'Diagnóstico', 'Mantenimiento preventivo', 'Mantenimiento correctivo', 'Visitas de reconocimiento', 'Visita de levantamiento', 'Desinstalación', 'Reubicación'],
-  supresores: ['Flete', 'Instalación', 'Diagnóstico', 'Mantenimiento correctivo', 'Visitas de reconocimiento', 'Visita de levantamiento', 'Desinstalación', 'Reubicación'],
+  baterias: ['Flete', 'Maniobras', 'Instalación', 'Diagnóstico', 'Mantenimiento preventivo', 'Visitas de reconocimiento', 'Visitas de levantamiento técnico', 'Sustitución de baterías', 'Desinstalación', 'Reubicación'],
+  convertidores: SIN('Renta', 'Sustitución de baterías'), tableros: SIN('Renta', 'Sustitución de baterías'), aire: SIN('Renta', 'Sustitución de baterías'),
+  reguladores: ['Flete', 'Maniobras', 'Instalación', 'Arranque', 'Diagnóstico', 'Mantenimiento preventivo', 'Mantenimiento correctivo', 'Visitas de reconocimiento', 'Visitas de levantamiento técnico', 'Desinstalación', 'Reubicación'],
+  supresores: ['Flete', 'Instalación', 'Diagnóstico', 'Mantenimiento correctivo', 'Visitas de reconocimiento', 'Visitas de levantamiento técnico', 'Desinstalación', 'Reubicación'],
 };
 export const SERVICIOS = [
   { ruta: `${S}/mantenimiento/`, nombre: 'Mantenimiento preventivo y correctivo', corto: 'Mantenimiento',
@@ -94,7 +94,7 @@ export const SERVICIOS = [
     resumen: 'Diagnóstico de fallas y decisión técnica entre reparar, modernizar o sustituir el equipo.',
     hijos: [ { ruta: `${S}/reparacion-y-modernizacion/ups/`, nombre: 'Reparación y modernización de UPS' } ] },
   { ruta: `${S}/instalacion-y-dimensionamiento/`, nombre: 'Instalación y dimensionamiento', corto: 'Instalación',
-    resumen: 'Cálculo de capacidad y autonomía, instalación y puesta en marcha bajo norma.',
+    resumen: 'Cálculo de capacidad y autonomía, instalación y puesta en marcha conforme a la normativa aplicable.',
     hijos: [ { ruta: `${S}/instalacion-y-dimensionamiento/plantas-de-emergencia/`, nombre: 'Dimensionamiento e instalación de plantas' } ] },
   { ruta: `${S}/sustitucion-de-bancos-de-baterias/`, nombre: 'Sustitución de bancos de baterías', corto: 'Sustitución de baterías',
     resumen: 'Sustitución de bancos de baterías para UPS con modelos compatibles y adecuados para cada aplicación.', hijos: [] },

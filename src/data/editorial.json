@@ -6267,8 +6267,9 @@
   "url": "/nosotros/",
   "ubicacion": "contenido · p",
   "original": "Como por ejemplo: sites de cómputo, centros de datos, consolas de grabación y múltiples aplicaciones más o proceso de maquinaria que no pueden estar operando a la suerte de terceros.",
-  "corregido": "Por ejemplo: sites de cómputo, centros de datos, consolas de grabación, procesos con maquinaria y muchas otras aplicaciones que no pueden depender de terceros para operar.",
-  "tipo": "Gramática"
+  "corregido": "Por ejemplo: sites de cómputo, centros de datos, consolas de grabación, procesos con maquinaria y muchas otras aplicaciones que no pueden operar a merced de terceros.",
+  "tipo": "Gramática",
+  "ort": "ORT-026"
  },
  {
   "url": "/nosotros/",
@@ -6399,9 +6400,10 @@
   "url": "/nosotros/",
   "ubicacion": "contenido · p",
   "original": "De aquí mantenerlas en en condiciones favorables o sustituirlas a tiempo.",
-  "corregido": "De ahí la importancia de mantenerlas en buenas condiciones o sustituirlas a tiempo.",
+  "corregido": "De ahí la importancia de mantenerlas en condiciones adecuadas o sustituirlas a tiempo.",
   "tipo": "Gramática",
-  "nota": "«en en» duplicado y frase incompleta"
+  "nota": "«en en» duplicado y frase incompleta",
+  "ort": "ORT-030"
  },
  {
   "url": "/nosotros/",
@@ -6496,9 +6498,10 @@
   "url": "/nosotros/",
   "ubicacion": "contenido · h2",
   "original": "Queremos asesorarlo en su proyecto no dude en contactarnos",
-  "corregido": "Queremos asesorarte en tu proyecto: no dudes en contactarnos",
+  "corregido": "Queremos asesorarte en tu proyecto. No dudes en contactarnos.",
   "tipo": "Tratamiento",
-  "global": true
+  "global": true,
+  "ort": "ORT-035"
  },
  {
   "url": "/nosotros/",
@@ -6530,9 +6533,10 @@
   "url": "/nosotros/",
   "ubicacion": "contenido · h2",
   "original": "Cotiza Nosotros",
-  "corregido": "Cotiza con CBPS",
+  "corregido": "Solicita una cotización",
   "tipo": "Estilo",
-  "global": true
+  "global": true,
+  "ort": "ORT-034"
  },
  {
   "url": "/productos/baterias-industriales/kaise/",

@@ -1,0 +1,116 @@
+[
+ {
+  "ort": "ORT-012",
+  "ruta": "/productos/",
+  "buscar": "para Centros de datos",
+  "reemplazo": "para centros de datos"
+ },
+ {
+  "ort": "ORT-013",
+  "ruta": "/productos/",
+  "buscar": "cargas esenciales de Otras cargas esenciales",
+  "reemplazo": "cargas esenciales de pequeñas instalaciones"
+ },
+ {
+  "ort": "ORT-015",
+  "ruta": "/productos/",
+  "buscar": "Sin ingeniería tienes equipos",
+  "reemplazo": "Sin ingeniería, tienes equipos"
+ },
+ {
+  "ort": "ORT-016",
+  "ruta": "/productos/",
+  "buscar": "Con ingeniería tienes un sistema de protección",
+  "reemplazo": "Con ingeniería, tienes un sistema de protección"
+ },
+ {
+  "ort": "ORT-018",
+  "ruta": "/servicios/",
+  "buscar": "Cuéntanos marca, modelo y capacidad",
+  "reemplazo": "Indícanos la marca, el modelo y la capacidad"
+ },
+ {
+  "ort": "ORT-019",
+  "ruta": "/servicios/",
+  "buscar": "qué alcance de servicio aplica",
+  "reemplazo": "qué servicios podemos ofrecerte"
+ },
+ {
+  "ort": "ORT-020",
+  "ruta": "/servicios/",
+  "buscar": "República Mexicana",
+  "reemplazo": "República mexicana"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "A continuación, le presentamos",
+  "reemplazo": "A continuación, te presentamos"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "Reciba la información digerida para poder marcar su ruta",
+  "reemplazo": "Recibe la información digerida para poder marcar tu ruta"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "les enseñaremos a identificar",
+  "reemplazo": "te enseñaremos a identificar"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "para el bien de su negocio",
+  "reemplazo": "para el bien de tu negocio"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "En CBPS los llevaremos de la mano",
+  "reemplazo": "En CBPS te llevaremos de la mano"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "ayudarles a facturar mayores ingresos en su empresa",
+  "reemplazo": "ayudarte a facturar mayores ingresos en tu empresa"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "Con esta alianza logrará",
+  "reemplazo": "Con esta alianza lograrás"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "si están dispuestos a escuchar",
+  "reemplazo": "si estás dispuesto a escuchar"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "podrán facturar a través de nosotros",
+  "reemplazo": "podrás facturar a través de nosotros"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "en relación a su nivel de involucramiento",
+  "reemplazo": "en relación a tu nivel de involucramiento"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "para que incrementen su facturación, su cartera de clientes",
+  "reemplazo": "para que incrementes tu facturación, tu cartera de clientes"
+ },
+ {
+  "ort": "ORT-038",
+  "ruta": "/alianza-estrategica/",
+  "buscar": "información que se les proporciona",
+  "reemplazo": "información que se te proporciona"
+ }
+]

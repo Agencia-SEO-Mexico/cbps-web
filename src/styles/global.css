@@ -310,7 +310,6 @@ details[open]::details-content { block-size: auto; }
 .fld .err { display: none; color: #9b1c1c; font-size: 0.88rem; font-weight: 500; }
 .fld.is-bad input, .fld.is-bad select, .fld.is-bad textarea { border-color: #9b1c1c; animation: nudge 360ms var(--ease-out); }
 .fld.is-bad .err { display: block; }
-.fld.is-bad .err::before { content: 'Revisa: '; }
 @keyframes nudge { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
 .form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form .legal { font-size: 0.86rem; color: var(--steel); margin: 0; }

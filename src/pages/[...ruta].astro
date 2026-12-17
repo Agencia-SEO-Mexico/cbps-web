@@ -36,11 +36,11 @@ const esServicio = ruta.startsWith('/servicios/');
 const lineaM = esProducto ? LINEAS.find((l) => l.matriz && ruta.startsWith(l.ruta)) : null;
 const PAG_SERV = {
   plantas: { 'Instalación': '/servicios/instalacion-y-dimensionamiento/plantas-de-emergencia/', 'Mantenimiento preventivo': '/servicios/mantenimiento/plantas-de-emergencia/', 'Mantenimiento correctivo': '/servicios/mantenimiento/plantas-de-emergencia/', 'Renta': '/servicios/renta-de-plantas-de-emergencia/' },
-  ups: { 'Mantenimiento preventivo': '/servicios/mantenimiento/ups/', 'Mantenimiento correctivo': '/servicios/reparacion-y-modernizacion/ups/', 'Actualización de infraestructura': '/servicios/reparacion-y-modernizacion/ups/', 'Renta': '/servicios/renta-y-financiamiento-de-ups-trifasico/', 'Reemplazo de batería': '/servicios/sustitucion-de-bancos-de-baterias/' },
-  baterias: { 'Reemplazo de batería': '/servicios/sustitucion-de-bancos-de-baterias/' },
+  ups: { 'Mantenimiento preventivo': '/servicios/mantenimiento/ups/', 'Mantenimiento correctivo': '/servicios/reparacion-y-modernizacion/ups/', 'Actualización de infraestructura': '/servicios/reparacion-y-modernizacion/ups/', 'Renta': '/servicios/renta-y-financiamiento-de-ups-trifasico/', 'Sustitución de baterías': '/servicios/sustitucion-de-bancos-de-baterias/' },
+  baterias: { 'Sustitución de baterías': '/servicios/sustitucion-de-bancos-de-baterias/' },
 };
 // reunión con CBPS 25-nov: primero lo que pesa comercialmente (instalación, mantenimiento…); flete y maniobra al final
-const PRIORIDAD = ['Instalación', 'Mantenimiento preventivo', 'Mantenimiento correctivo', 'Diagnóstico', 'Actualización de infraestructura', 'Renta', 'Reemplazo de batería', 'Arranque', 'Configuración', 'Capacitaciones', 'Reubicación', 'Desinstalación', 'Visitas de reconocimiento', 'Visita de levantamiento', 'Flete', 'Maniobra'];
+const PRIORIDAD = ['Instalación', 'Mantenimiento preventivo', 'Mantenimiento correctivo', 'Diagnóstico', 'Actualización de infraestructura', 'Renta', 'Sustitución de baterías', 'Arranque', 'Configuración', 'Capacitaciones', 'Reubicación', 'Desinstalación', 'Visitas de reconocimiento', 'Visitas de levantamiento técnico', 'Flete', 'Maniobras'];
 const porPrioridad = (a, b) => PRIORIDAD.indexOf(a) - PRIORIDAD.indexOf(b);
 const servLinea = lineaM ? [...MATRIZ[lineaM.matriz]].sort(porPrioridad).map((s) => ({ s, r: PAG_SERV[lineaM.matriz]?.[s] })) : [];
 // matriz completa (productos × servicios) en la página general de servicios
@@ -206,7 +206,7 @@ const etiqueta = esPost ? 'Blog Electric Leaders' : esProducto ? (linea && linea
         )}
         {(relacionados.length > 0 || crucesL.length > 0) && (
           <section class="sec" aria-labelledby="rel-t">
-            <h2 id="rel-t" style="font-size:var(--step-2)">{esProducto ? 'Servicios para este equipo' : esServicio ? 'Equipos y servicios relacionados' : 'Te puede interesar'}</h2>
+            <h2 id="rel-t" style="font-size:var(--step-2)">{esProducto ? (ruta === '/productos/' ? 'Servicios relacionados con nuestros productos' : 'Servicios para este equipo') : esServicio ? 'Equipos y servicios relacionados' : 'Te puede interesar'}</h2>
             <ul class="chips">{[...relacionados, ...crucesL].map((r) => <li><a href={u(r.ruta)}>{r.nombre}</a></li>)}</ul>
           </section>
         )}
@@ -219,8 +219,8 @@ const etiqueta = esPost ? 'Blog Electric Leaders' : esProducto ? (linea && linea
       </article>
       <aside class="aside" aria-label="Contacto y contenido">
         <div class="quote">
-          <h2>{esPost ? '¿Tienes una duda técnica?' : `Cotiza ${(esProducto || esServicio) && nombreCorto && nombreCorto.length < 34 ? (esServicio ? nombreCorto.charAt(0).toLowerCase() + nombreCorto.slice(1) : nombreCorto) : 'con CBPS'}`}</h2>
-          <p>Respuesta de un ingeniero, con propuesta técnica para tu operación.</p>
+          <h2>{esPost ? '¿Tienes una duda técnica?' : `Cotiza ${(esProducto || esServicio) && nombreCorto && nombreCorto.length < 34 ? (esServicio || ruta === '/productos/' ? nombreCorto.charAt(0).toLowerCase() + nombreCorto.slice(1) : nombreCorto) : 'con CBPS'}`.replace(/^Cotiza con CBPS$/, ruta === '/nosotros/' ? 'Solicita una cotización' : 'Cotiza con CBPS')}</h2>
+          <p>Respuesta de un ingeniero con una propuesta técnica para tu operación.</p>
           <div class="btns">
             <a class="btn btn--wa" href={waCotizar(nombreCorto, ruta)} target="_blank" rel="noopener" data-ev="whatsapp"><Icono n="wa" />WhatsApp</a>
             <a class="btn btn--light" href="#cotizar">Formulario de cotización</a>

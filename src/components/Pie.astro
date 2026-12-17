@@ -14,7 +14,7 @@ const tema = temaWA(ruta);
         <span style="display:inline-block;background:#fbfcfd;border-radius:8px;padding:10px 12px;margin-bottom:16px"><img src={u('/logo-cbps.webp')} alt="CBPS Critical Business Power Systems" width="150" height="60" loading="lazy" style="width:150px" /></span>
         <p style="max-width:34ch">No solo vendemos productos: diseñamos sistemas de protección para cargas críticas.</p>
         <address>
-          {NEGOCIO.calle}<br />{NEGOCIO.ciudad}, {NEGOCIO.estado}, C. P. {NEGOCIO.cp}<br />
+          {NEGOCIO.calle}<br />{NEGOCIO.ciudad}, C. P. {NEGOCIO.cp}<br />
           <a href={`tel:${NEGOCIO.tel}`} data-ev="telefono">{NEGOCIO.telVisible}</a><br />
           <a href={waCotizar(tema, ruta)} target="_blank" rel="noopener" data-ev="whatsapp">WhatsApp {NEGOCIO.telVisible}</a>
         </address>
