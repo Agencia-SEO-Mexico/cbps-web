@@ -2,6 +2,7 @@ import fuenteRescatada from '../data/fuente.json';
 import { corregirFuente, ajustesFinales, completarListas } from '../data/correcciones.js';
 import { ESCRITAS } from '../data/escritas.js';
 import SEO_R2 from '../data/seo-r2.json';
+import AUDITORIA3 from '../data/auditoria3.json';
 import BLOG_TEXTO from '../data/blog-texto.json';
 import { ARBOL, MARCAS_NUEVAS } from './nav.js';
 import { aplicarEditorial } from '../data/editorial.js';
@@ -93,11 +94,11 @@ if (PAGINAS['/contacto/']) {
     q('¿Cómo puedo saber qué producto es el adecuado para mi empresa?', 'Nuestro equipo te asesora en la selección según las necesidades específicas de tu operación. Escríbenos por WhatsApp o llena el formulario con el equipo, la capacidad o la falla.'),
     q('¿Ofrecen servicios de instalación y mantenimiento?', 'Sí. CBPS ofrece instalación y mantenimiento para que tus sistemas de protección de energía funcionen correctamente.'),
     q('¿Qué garantías tienen sus productos?', 'La garantía varía según el tipo de equipo y el fabricante. Te la indicamos por escrito en cada cotización.'),
-    q('¿Cómo contacto al soporte técnico?', 'Por WhatsApp al 55 2171 0020 o con el formulario de esta página.'),
+    q('¿Cómo puedo contactar al equipo de soporte técnico?', 'Por WhatsApp al 55 2171 0020 o con el formulario de esta página.'),
   ];
   c.sections = [
-    { h: 'Dónde estamos', body: [ { t: 'p', x: 'Av. Churubusco 303, interior 8, Ciudad de México, CDMX, C. P. 03340.' }, { t: 'p', x: 'WhatsApp y teléfono: 55 2171 0020.' } ] },
-    { h: 'Qué puedes esperar', body: [ { t: 'h3', x: 'Soluciones personalizadas' }, { t: 'p', x: 'Ofrecemos soluciones adaptadas a las necesidades específicas de tu industria.' }, { t: 'h3', x: 'Soporte técnico' }, { t: 'p', x: 'Contamos con un equipo de expertos para brindarte soporte técnico.' } ] },
+    { h: 'Dónde estamos', body: [ { t: 'p', x: 'Av. Churubusco 303, interior 8, Ciudad de México, C. P. 03340.' }, { t: 'p', x: 'WhatsApp y teléfono: 55 2171 0020.' } ] },
+    { h: 'Qué puedes esperar', body: [ { t: 'h3', x: 'Soluciones personalizadas' }, { t: 'p', x: 'Ofrecemos soluciones adaptadas a las necesidades específicas de tu industria.' }, { t: 'h3', x: 'Soporte técnico' }, { t: 'p', x: 'Contamos con un equipo de especialistas técnicos para brindarte soporte técnico.' } ] },
     { h: 'Preguntas frecuentes sobre CBPS', body: c.faqs },
   ];
 }
@@ -171,6 +172,23 @@ for (const { ruta, desde, title, desc, enlaces } of SEO_R2) {
   Object.assign(p, { title, desc, enlacesR2: enlaces });
 }
 
+// 3.ª auditoría de CBPS (orden de trabajo del 16-dic, src/data/auditoria3.json): texto exacto en la página indicada y en
+// las descripciones de sus subpáginas, que son las que se ven en sus tarjetas. Va al final para que nada lo pise.
+for (const { ruta, buscar, reemplazo } of AUDITORIA3) {
+  const tocadas = [ruta, ...Object.keys(PAGINAS).filter((r) => r !== ruta && r.startsWith(ruta) && r.slice(ruta.length).split('/').filter(Boolean).length === 1)];
+  const cambia = (s) => (typeof s === 'string' ? s.split(buscar).join(reemplazo) : s);
+  const anda = (b) => {
+    if (!b || typeof b !== 'object') return;
+    for (const k of ['x', 'q', 'h', 'alt']) b[k] = cambia(b[k]);
+    if (Array.isArray(b.items)) b.items = b.items.map(cambia);
+    (b.a || []).forEach(anda); (b.body || []).forEach(anda);
+  };
+  for (const r of tocadas) {
+    const p = PAGINAS[r]; if (!p) continue;
+    for (const k of ['title', 'desc', 'h1', 'lead']) p[k] = cambia(p[k]);
+    if (r === ruta) { (p.sections || []).forEach(anda); (p.faqs || []).forEach(anda); }
+  }
+}
 // los artículos noindex (sin texto todavía) no se listan ni se enlazan hasta que llegue su contenido
 export const POSTS = Object.values(PAGINAS).filter((p) => p.ruta.startsWith('/blog/') && p.ruta !== '/blog/' && !p.noindex)
   .sort((a, b) => (b.published || '').localeCompare(a.published || ''));

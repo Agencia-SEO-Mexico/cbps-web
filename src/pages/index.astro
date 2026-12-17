@@ -19,9 +19,9 @@ const otras = LINEAS.filter((l) => !l.principal);
 const eslabones = [
   { n: 'Instalación eléctrica', r: '/servicios/instalacion-y-dimensionamiento/', t: 'La base de todo. Desde la acometida hasta el último contacto, la continuidad y la seguridad deben ser confiables.' },
   { n: 'Planta de emergencia', r: '/productos/plantas-de-emergencia/', t: 'Respaldo ante falla de red. Una segunda fuente de energía disponible cuando la operación lo requiera.' },
-  { n: 'UPS', r: '/productos/ups/', t: 'Protección ante disturbios eléctricos. Servidores y equipos digitales reciben una senoidal pura, con o sin redundancia.' },
+  { n: 'UPS', r: '/productos/ups/', t: 'Protección ante disturbios eléctricos. Servidores y equipos digitales reciben una onda senoidal pura, con o sin redundancia.' },
   { n: 'Baterías', r: '/productos/baterias-industriales/', t: 'El momento de verdad. En una interrupción, todo depende de ellas: hay que mantenerlas y sustituirlas a tiempo.' },
-  { n: 'Aire acondicionado de precisión', r: '/productos/aire-de-precision/', t: 'Control térmico crítico. La integridad del site y la vida de las baterías dependen de la temperatura y la humedad.' },
+  { n: 'Aire acondicionado de precisión', r: '/productos/aire-de-precision/', t: 'Control térmico crítico. La integridad del centro de datos y la vida de las baterías dependen de la temperatura y la humedad.' },
   { n: 'Factor humano', r: '/servicios/mantenimiento/', t: 'El eslabón que nadie revisa. Un sistema bien diseñado también necesita personal capacitado para operarlo.' },
 ];
 const testimonios = [
@@ -42,7 +42,7 @@ const LOGOS = { 'Generac': ['generac', 431], 'PLANELEC': ['planelec', 617], 'Eat
 for (const m of MARCAS_NUEVAS) if (!marcas.some(([n]) => n === m.marca)) marcas.push([m.marca, m.ruta]);
 const mitad = Math.ceil(marcas.length / 2);
 const filaA = marcas.slice(0, mitad), filaB = marcas.slice(mitad);
-const problema = 'Hay operaciones donde un microcorte representa minutos de pérdida. En otras significa detener producción, comprometer información o poner en riesgo la continuidad. La diferencia entre una solución provisional y una solución diseñada para garantizar la continuidad operativa está en diseñar el sistema completo. Eso es lo que hacemos en CBPS.';
+const problema = 'Hay operaciones donde un microcorte representa minutos de pérdida. En otras significa detener producción, comprometer información o poner en riesgo la continuidad. La diferencia entre una solución provisional y una solución diseñada para garantizar la continuidad operativa radica en el diseño integral del sistema. Eso es lo que hacemos en CBPS.';
 const fecha = (iso) => iso ? new Date(iso).toLocaleDateString('es-MX', { month: 'long', year: 'numeric', timeZone: 'America/Mexico_City' }) : '';
 const recientes = POSTS.slice(0, 4);
 const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'CBPS', url: `${PROD}/`, inLanguage: 'es-MX' }];
@@ -91,7 +91,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
       <div>
         <ul class="asks" data-stagger>
           <li>¿Dependes de energía continua para operar y cualquier interrupción puede traer consecuencias reales?</li>
-          <li>¿Has tenido fallas eléctricas sin saber con claridad la causa o su origen?</li>
+          <li>¿Has tenido fallas eléctricas sin saber con claridad la causa de la falla?</li>
           <li>¿Tus soluciones actuales dependen de proveedores que no conocen tu operación completa?</li>
         </ul>
         <p class="words" data-words>{problema.split(' ').map((w) => <span class="w">{w} </span>)}</p>
