@@ -1,0 +1,815 @@
+{
+ "acciones": [
+  [
+   "IMG-042",
+   "2025_06_ingeniero-y-familia.webp",
+   "quitar",
+   null,
+   null,
+   "§3: foto familiar del Ing. Javier Galindo; fuera de la página y del servidor"
+  ],
+  [
+   "IMG-084",
+   "2026_05_instalacion-electrtica-correcta.webp",
+   "quitar",
+   null,
+   null,
+   "Diagrama eléctrico IA con textos sin sentido; uno nuevo requiere validación de ingeniería CBPS (§56)"
+  ],
+  [
+   "IMG-083",
+   "2026_05_imagen-para-seccion-proteccion-de-cc.webp",
+   "quitar",
+   null,
+   null,
+   "Infografía IA ilegible"
+  ],
+  [
+   "IMG-095",
+   "2026_05_recursos-estrella--300x300.webp",
+   "quitar",
+   null,
+   null,
+   "Icono genérico sin producto"
+  ],
+  [
+   "IMG-094",
+   "2026_05_planta-de-emergencia-300x300.webp",
+   "cambiar",
+   "2026_02_planta-cbps-instalada.webp",
+   null,
+   "Icono de generador portátil → planta CBPS real"
+  ],
+  [
+   "IMG-097",
+   "2026_05_ups-300x300.webp",
+   "cambiar",
+   "2026_10_ups-abb-megaflex.webp",
+   null,
+   "Icono de tablero → UPS trifásico real"
+  ],
+  [
+   "—",
+   "2026_05_baterias-icon-300x300.webp",
+   "cambiar",
+   "2026_04_csb-baterias-ups.webp",
+   null,
+   "Icono de batería → baterías CSB reales (mismo criterio que el resto de iconos)"
+  ],
+  [
+   "IMG-074",
+   "2026_05_aap-300x300.webp",
+   "cambiar",
+   "2026_10_vertiv-aire-precision.webp",
+   null,
+   "Minisplit residencial → aire de precisión real"
+  ],
+  [
+   "IMG-082",
+   "2026_05_factor-humano-300x300.webp",
+   "quitar",
+   null,
+   null,
+   "Icono genérico sin producto"
+  ],
+  [
+   "IMG-211",
+   "2026_10_centros-de-datos-y-automatizacion.webp",
+   "quitar",
+   null,
+   null,
+   "Collage IA de centros de datos (HiRef, Power All, RPSM, Vogar, supresores Industronic)"
+  ],
+  [
+   "IMG-208",
+   "2026_10_calcula-tu-consumo.webp",
+   "quitar",
+   null,
+   null,
+   "Planos residenciales genéricos (HiRef, Vertiv, Magic Battery)"
+  ],
+  [
+   "IMG-250",
+   "2026_10_soluciones-de-climatizacion-industrial.webp",
+   "cambiar",
+   "2026_10_vertiv-aire-precision.webp",
+   null,
+   "Infografía IA → equipo Vertiv real"
+  ],
+  [
+   "IMG-080",
+   "2026_05_cbps-8-may-2026-11_30_55-a-m.webp",
+   "quitar",
+   null,
+   null,
+   "Esquema IA no validable; uno nuevo requiere validación de ingeniería (§56)"
+  ],
+  [
+   "IMG-133",
+   "2026_08_baterias-de-arranque-como-funcionan.webp",
+   "quitar",
+   null,
+   null,
+   "Infografía IA de funcionamiento"
+  ],
+  [
+   "IMG-132",
+   "2026_08_baterias-de-arranque.webp",
+   "quitar",
+   null,
+   null,
+   "Infografía IA"
+  ],
+  [
+   "IMG-137",
+   "2026_08_diferencias-de-baterias-arranque-y-respaldo.webp",
+   "quitar",
+   null,
+   null,
+   "Comparativa IA con baterías inventadas"
+  ],
+  [
+   "IMG-138",
+   "2026_08_diferentes-baterias-1.webp",
+   "quitar",
+   null,
+   null,
+   "Comparativa artificial; la tabla técnica requiere datos de CBPS"
+  ],
+  [
+   "IMG-071",
+   "2026_04_recursos-estrella--e1776485227801.webp",
+   "quitar",
+   null,
+   null,
+   "Icono de batería de 70 px"
+  ],
+  [
+   "IMG-060",
+   "2026_04_cbps-22-abr-2026-14_08_23.webp",
+   "quitar",
+   null,
+   null,
+   "Infografía IA"
+  ],
+  [
+   "IMG-073",
+   "2026_04_ups-eaton.webp",
+   "quitar",
+   null,
+   null,
+   "Logo Eaton de 200 px ilegible"
+  ],
+  [
+   "IMG-128",
+   "2026_08_baterias-america-aplicaciones-1-e1786560532557.webp",
+   "quitar",
+   null,
+   null,
+   "Banner con texto diminuto y vehículos artificiales"
+  ],
+  [
+   "IMG-129",
+   "2026_08_baterias-america-aplicaciones-2-e1786662254201.webp",
+   "quitar",
+   null,
+   null,
+   "Banner con texto diminuto"
+  ],
+  [
+   "IMG-130",
+   "2026_08_baterias-america-aplicaciones-e1786558182985.webp",
+   "quitar",
+   null,
+   null,
+   "Banner con texto diminuto"
+  ],
+  [
+   "IMG-034",
+   "2024_10_robotics-01.webp",
+   "quitar",
+   null,
+   null,
+   "Ilustración de robot, ajena a baterías Crown"
+  ],
+  [
+   "IMG-035",
+   "2024_10_robotics-06-1.webp",
+   "quitar",
+   null,
+   null,
+   "Brazo robótico ilustrado"
+  ],
+  [
+   "IMG-046",
+   "2026_02_9.webp",
+   "quitar",
+   null,
+   null,
+   "Icono genérico"
+  ],
+  [
+   "IMG-047",
+   "2026_03_condiciones-reales.webp",
+   "quitar",
+   null,
+   null,
+   "Icono genérico"
+  ],
+  [
+   "IMG-050",
+   "2026_03_soliciones-optimas.webp",
+   "quitar",
+   null,
+   null,
+   "Icono genérico"
+  ],
+  [
+   "IMG-051",
+   "2026_03_tu-operacion-png.webp",
+   "quitar",
+   null,
+   null,
+   "Icono genérico"
+  ],
+  [
+   "IMG-052",
+   "2026_03_validacion.webp",
+   "quitar",
+   null,
+   null,
+   "Icono genérico"
+  ],
+  [
+   "IMG-072",
+   "2026_04_suminitro-garantizado.webp",
+   "quitar",
+   null,
+   null,
+   "Icono genérico"
+  ],
+  [
+   "IMG-063",
+   "2026_04_inegi-288x300.webp",
+   "quitar",
+   null,
+   null,
+   "Logo INEGI sin referencia comercial autorizada"
+  ],
+  [
+   "IMG-098",
+   "2026_07_aplicaciones-baterias-eaton.webp",
+   "quitar",
+   null,
+   null,
+   "Ilustración IA de centro de datos"
+  ],
+  [
+   "IMG-114",
+   "2026_07_miniseccion.webp",
+   "quitar",
+   null,
+   null,
+   "Banda de iconos ilegible (Eaton, EnerSys)"
+  ],
+  [
+   "IMG-076",
+   "2026_05_cbps-22-may-2026-01_47_17-p-m-e1779744586282-300x194.webp",
+   "quitar",
+   null,
+   null,
+   "Etiquetas «Forzaplus»: no es Invermexa"
+  ],
+  [
+   "IMG-085",
+   "2026_05_inv-12-100-e1779744531135-300x270.webp",
+   "quitar",
+   null,
+   null,
+   "Batería Forza en página Invermexa"
+  ],
+  [
+   "IMG-087",
+   "2026_05_inv12-12-e1779744163667-300x208.webp",
+   "quitar",
+   null,
+   null,
+   "Render dudoso; la ficha oficial INV12-12 del Drive también trae etiqueta Forzaplus"
+  ],
+  [
+   "IMG-088",
+   "2026_05_inv12-18-768x768-1-e1779744886916-300x244.webp",
+   "cambiar",
+   "2026_12_invermexa-inv12-18.webp",
+   null,
+   "Render dudoso → foto de la ficha oficial"
+  ],
+  [
+   "IMG-089",
+   "2026_05_inv12-26-e1779744835143-300x199.webp",
+   "cambiar",
+   "2026_12_invermexa-inv12-26.webp",
+   null,
+   "Render dudoso → foto de la ficha oficial"
+  ],
+  [
+   "IMG-090",
+   "2026_05_inv12-5-0-e1779744230107-300x214.webp",
+   "quitar",
+   null,
+   null,
+   "Render dudoso; la ficha oficial INV12-5.0 del Drive trae etiqueta Forzaplus"
+  ],
+  [
+   "IMG-092",
+   "2026_05_inv12-7s-e1779737182230-300x195.webp",
+   "cambiar",
+   "2026_12_invermexa-inv12-7s.webp",
+   null,
+   "Render dudoso → foto de la ficha oficial"
+  ],
+  [
+   "IMG-093",
+   "2026_05_inv12-9-0-e1779745123380-300x213.webp",
+   "cambiar",
+   "2026_12_invermexa-inv12-9.webp",
+   null,
+   "Render dudoso → foto de la ficha oficial"
+  ],
+  [
+   "— (no listada)",
+   "2026_05_inv12-75-e1779747443946-300x256.webp",
+   "quitar",
+   null,
+   null,
+   "Hallada en la revisión: etiqueta «Forzaplus» en el modelo INV12-75; marca equivocada (§58.5)"
+  ],
+  [
+   "IMG-096",
+   "2026_05_soluciones-invermexa.webp",
+   "cambiar",
+   "2026_05_baterias-invermexa-linea.webp",
+   null,
+   "Banner ilegible → foto real de la línea Invermexa"
+  ],
+  [
+   "IMG-136",
+   "2026_08_cbps-18-ago-2026-04_19_44-p-m.webp",
+   "quitar",
+   null,
+   null,
+   "Banner IA con texto diminuto"
+  ],
+  [
+   "IMG-157",
+   "2026_09_convertidor-de-frecuencia.webp",
+   "quitar",
+   null,
+   null,
+   "Gabinete sin marca: no se puede acreditar que sea convertidor estático (§24)"
+  ],
+  [
+   "IMG-193",
+   "2026_10_abb-acs180---convertidores-para-maquinaria.webp",
+   "quitar",
+   null,
+   null,
+   "Variador ABB (drive de motor), no convertidor 50/60 Hz"
+  ],
+  [
+   "IMG-198",
+   "2026_10_acs580---convertidores-de-proposito-general-abb.webp",
+   "quitar",
+   null,
+   null,
+   "Variador ABB, no convertidor 50/60 Hz"
+  ],
+  [
+   "IMG-199",
+   "2026_10_acs880---convertidores-industriales-abb.webp",
+   "quitar",
+   null,
+   null,
+   "Variador ABB, no convertidor 50/60 Hz"
+  ],
+  [
+   "IMG-196",
+   "2026_10_ach580---convertidores-para-hvac-abb.webp",
+   "quitar",
+   null,
+   null,
+   "Variador ABB, no convertidor 50/60 Hz"
+  ],
+  [
+   "IMG-197",
+   "2026_10_acq580---convertidores-para-agua-y-aguas-residuales-abb.webp",
+   "quitar",
+   null,
+   null,
+   "Variador ABB, no convertidor 50/60 Hz"
+  ],
+  [
+   "IMG-203",
+   "2026_10_aplicaciones-de-un-convertidor-de-frecuencia.webp",
+   "quitar",
+   null,
+   null,
+   "Collage IA de bombas y compresores"
+  ],
+  [
+   "IMG-216",
+   "2026_10_energia-inteligente-para-tu-hogar.webp",
+   "quitar",
+   null,
+   null,
+   "Infografía IA"
+  ],
+  [
+   "IMG-228",
+   "2026_10_inversor-powest-png.webp",
+   "quitar",
+   null,
+   null,
+   "Inversor Powest sin confirmar que sea parte de Magic Battery"
+  ],
+  [
+   "IMG-151",
+   "2026_09_accidente-de-produccion-e1790787614315.webp",
+   "quitar",
+   null,
+   null,
+   "Laboratorio farmacéutico genérico"
+  ],
+  [
+   "IMG-187",
+   "2026_09_una-planta-cbps-protege.webp",
+   "quitar",
+   null,
+   null,
+   "Mosaico artificial"
+  ],
+  [
+   "IMG-159",
+   "2026_09_data.webp",
+   "cambiar",
+   "2024_08_planta-generac-abierta.webp",
+   "/productos/plantas-de-emergencia/generac/",
+   "Data center stock → planta Generac real"
+  ],
+  [
+   "IMG-159",
+   "2026_09_data.webp",
+   "quitar",
+   null,
+   null,
+   "Data center stock en supresores"
+  ],
+  [
+   "IMG-162",
+   "2026_09_edificios.webp",
+   "cambiar",
+   "2024_08_planta-generac-caseta.webp",
+   null,
+   "Hotel stock → planta Generac real"
+  ],
+  [
+   "IMG-154",
+   "2026_09_aplicaciones-de-planta-planelec-1-e1790744452698.webp",
+   "quitar",
+   null,
+   null,
+   "Banner IA de edificios"
+  ],
+  [
+   "IMG-167",
+   "2026_09_infografia-seleccion-dereguladores.webp",
+   "quitar",
+   null,
+   null,
+   "Procedimiento de dimensionamiento sin validar (§32, §56)"
+  ],
+  [
+   "IMG-226",
+   "2026_10_industria.webp",
+   "quitar",
+   null,
+   null,
+   "Escena IA"
+  ],
+  [
+   "IMG-210",
+   "2026_10_centro-de-datos.webp",
+   "quitar",
+   null,
+   null,
+   "Escena IA"
+  ],
+  [
+   "IMG-217",
+   "2026_10_equipo-medico-y-laboratorios-e1793119150388.webp",
+   "quitar",
+   null,
+   null,
+   "Escena IA"
+  ],
+  [
+   "IMG-232",
+   "2026_10_oficinas-y-espacios-comerciales.webp",
+   "quitar",
+   null,
+   null,
+   "Escena IA"
+  ],
+  [
+   "IMG-160",
+   "2026_09_data-center.webp",
+   "quitar",
+   null,
+   null,
+   "Racks stock sin supresores"
+  ],
+  [
+   "IMG-175",
+   "2026_09_oficinas-y-edificios.webp",
+   "quitar",
+   null,
+   null,
+   "Oficina IA"
+  ],
+  [
+   "IMG-164",
+   "2026_09_hospitales.webp",
+   "quitar",
+   null,
+   null,
+   "Ilustración IA"
+  ],
+  [
+   "IMG-185",
+   "2026_09_seccion-ups-diferentes-tecnologias-1-e1789694616339.webp",
+   "quitar",
+   null,
+   null,
+   "Pasillo de racks stock"
+  ],
+  [
+   "IMG-186",
+   "2026_09_tipos-de-ups-e1788307614866.webp",
+   "quitar",
+   null,
+   null,
+   "Banda IA de UPS sin marca"
+  ],
+  [
+   "IMG-155",
+   "2026_09_aplicaciones-p-ups.webp",
+   "quitar",
+   null,
+   null,
+   "Infografía IA"
+  ],
+  [
+   "IMG-204",
+   "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "cambiar",
+   "2026_10_ups-abb-megaflex.webp",
+   "/productos/ups/abb/",
+   "Infografía IA → UPS ABB real"
+  ],
+  [
+   "IMG-204",
+   "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "cambiar",
+   "2026_10_ups-powest-torre-rack.webp",
+   "/productos/ups/powest/",
+   "Infografía IA → UPS Powest reales"
+  ],
+  [
+   "IMG-204",
+   "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "cambiar",
+   "2026_10_ups-industronic-rack.webp",
+   "/productos/ups/industronic/",
+   "Infografía IA → UPS Industronic real"
+  ],
+  [
+   "IMG-204",
+   "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "cambiar",
+   "2026_10_ups-vertiv-liebert-gxt5.webp",
+   "/productos/ups/vertiv/",
+   "Infografía IA → UPS Liebert real"
+  ],
+  [
+   "IMG-204",
+   "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "quitar",
+   null,
+   null,
+   "Infografía IA (CyberPower)"
+  ],
+  [
+   "IMG-192",
+   "2026_10_9px8ksp.webp",
+   "cambiar",
+   "2026_10_ups-eaton-9px.webp",
+   null,
+   "Recorte sobre negro → original de la biblioteca CBPS sobre fondo neutro"
+  ],
+  [
+   "IMG-237",
+   "2026_10_proyectos-industriales-industronic.webp",
+   "quitar",
+   null,
+   null,
+   "Tableros genéricos sin marca"
+  ],
+  [
+   "IMG-020",
+   "2024_08_industria.webp",
+   "cambiar",
+   "2026_02_planta-cbps-instalada.webp",
+   "/servicios/renta-de-plantas-de-emergencia/",
+   "Mujer con laptop → planta CBPS real"
+  ],
+  [
+   "IMG-020",
+   "2024_08_industria.webp",
+   "quitar",
+   null,
+   null,
+   "Stock de mujer con laptop"
+  ],
+  [
+   "IMG-021",
+   "2024_08_industria-e1726269486876.webp",
+   "quitar",
+   null,
+   null,
+   "Stock de mujer con laptop"
+  ],
+  [
+   "IMG-028",
+   "2024_08_screenshot-www-sistemaups-mx-2024-08-22-18_37_35.webp",
+   "quitar",
+   null,
+   null,
+   "Captura ilegible que incluye UPS monofásicos"
+  ],
+  [
+   "IMG-015",
+   "2024_04_thumbnails-cbps-modelo-ups-1080x675.webp",
+   "quitar",
+   null,
+   null,
+   "Diagrama con texto deformado; esquema nuevo requiere validación (§56)"
+  ],
+  [
+   "IMG-029",
+   "2024_08_thumbnails-cbps-formulas-electricas-para-instalaciones-1080x675.webp",
+   "quitar",
+   null,
+   null,
+   "Fórmulas deformadas"
+  ],
+  [
+   "IMG-040",
+   "2024_11_pasos-a-seguir.webp",
+   "quitar",
+   null,
+   null,
+   "Icono pixelado; la tabla NEMA debe ir en HTML con datos verificados"
+  ]
+ ],
+ "nuevas": {
+  "2026_02_planta-cbps-instalada.webp": [
+   "2026_02_planta-cbps.jpg",
+   "Planta de emergencia CBPS en una instalación industrial",
+   "natural",
+   1100,
+   "https://www.cbps.com.mx/wp-content/uploads/2026/02/planta-cbps.jpg",
+   1100,
+   619
+  ],
+  "2026_10_ups-abb-megaflex.webp": [
+   "2026_10_abb-megaflex.png",
+   "UPS trifásico ABB MegaFlex",
+   "natural",
+   800,
+   "https://www.cbps.com.mx/wp-content/uploads/2026/10/abb-megaflex.png",
+   800,
+   800
+  ],
+  "2026_10_vertiv-aire-precision.webp": [
+   "2026_10_Vertiv-sala-cw.jpg",
+   "Unidad de aire acondicionado de precisión Vertiv",
+   "natural",
+   447,
+   "https://www.cbps.com.mx/wp-content/uploads/2026/10/Vertiv-sala-cw.jpg",
+   447,
+   447
+  ],
+  "2024_08_planta-generac-abierta.webp": [
+   "2024_08_Planta-Generac.png",
+   "Planta de emergencia Generac abierta",
+   "natural",
+   1080,
+   "https://www.cbps.com.mx/wp-content/uploads/2024/08/Planta-Generac.png",
+   1080,
+   700
+  ],
+  "2024_08_planta-generac-caseta.webp": [
+   "2024_08_Planta-con-castea-generac.png",
+   "Planta de emergencia Generac con caseta",
+   "natural",
+   1080,
+   "https://www.cbps.com.mx/wp-content/uploads/2024/08/Planta-con-castea-generac.png",
+   1080,
+   700
+  ],
+  "2026_10_ups-powest-torre-rack.webp": [
+   "2026_10_Powest-UPS.jpg",
+   "UPS Powest en torre y en rack",
+   "natural",
+   380,
+   "https://www.cbps.com.mx/wp-content/uploads/2026/10/Powest-UPS.jpg",
+   380,
+   380
+  ],
+  "2026_10_ups-industronic-rack.webp": [
+   "2026_10_industronic-rack.jpg",
+   "UPS Industronic para rack",
+   "natural",
+   554,
+   "https://www.cbps.com.mx/wp-content/uploads/2026/10/industronic-rack.jpg",
+   554,
+   364
+  ],
+  "2026_10_ups-vertiv-liebert-gxt5.webp": [
+   "2026_10_Liebert-GXT5-5000MVRT4UXLN.png",
+   "UPS Vertiv Liebert GXT5",
+   "natural",
+   500,
+   "https://www.cbps.com.mx/wp-content/uploads/2026/10/Liebert®-GXT5-5000MVRT4UXLN.png",
+   500,
+   500
+  ],
+  "2026_10_ups-eaton-9px.webp": [
+   "2026_10_eaton-9px.png",
+   "UPS Eaton 9PX",
+   "natural",
+   500,
+   "https://www.cbps.com.mx/wp-content/uploads/2026/10/eaton-9px.png",
+   500,
+   500
+  ],
+  "2026_05_baterias-invermexa-linea.webp": [
+   "2026_05_BATERIAS-IVVERMEXA-e1727461221285.png",
+   "Baterías Invermexa selladas de plomo-ácido",
+   "natural",
+   440,
+   "https://www.cbps.com.mx/wp-content/uploads/2026/05/BATERIAS-IVVERMEXA-e1727461221285.png",
+   440,
+   373
+  ],
+  "2026_12_invermexa-inv12-7s.webp": [
+   "ficha-INV12-7S.png",
+   "Batería Invermexa INV12-7S de 12 V y 7 Ah",
+   "recorte",
+   420,
+   "Drive CBPS «Baterías Invermexa - Finalizada», ficha INV12-7S-12_7.pdf",
+   420,
+   311
+  ],
+  "2026_12_invermexa-inv12-9.webp": [
+   "ficha-INV12-9.0.png",
+   "Batería Invermexa INV12-9.0 de 12 V y 9 Ah",
+   "natural",
+   242,
+   "Drive CBPS «Baterías Invermexa - Finalizada», ficha INV12-9.0-12_9.pdf",
+   242,
+   172
+  ],
+  "2026_12_invermexa-inv12-18.webp": [
+   "ficha-INV12-18.png",
+   "Batería Invermexa INV12-18 de 12 V y 18 Ah",
+   "recorte",
+   600,
+   "Drive CBPS «Baterías Invermexa - Finalizada», ficha INV12-18-12_18.pdf",
+   600,
+   583
+  ],
+  "2026_12_invermexa-inv12-26.webp": [
+   "ficha-INV12-26.png",
+   "Batería Invermexa INV12-26 de 12 V y 26 Ah",
+   "natural",
+   219,
+   "Drive CBPS «Baterías Invermexa - Finalizada», ficha INV12-26-12_26.pdf",
+   219,
+   168
+  ]
+ },
+ "ya": {
+  "2026_04_csb-baterias-ups.webp": "Baterías CSB para UPS (ronda 3, de https://www.cbps.com.mx/wp-content/uploads/2026/04/CSB-eq.png)"
+ }
+}

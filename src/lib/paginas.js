@@ -3,8 +3,9 @@ import { corregirFuente, ajustesFinales, completarListas } from '../data/correcc
 import { ESCRITAS } from '../data/escritas.js';
 import SEO_R2 from '../data/seo-r2.json';
 import AUDITORIA3 from '../data/auditoria3.json';
+import IMG_AUDITORIA from '../data/imagenes-auditoria.json';
 import BLOG_TEXTO from '../data/blog-texto.json';
-import { ARBOL, MARCAS_NUEVAS } from './nav.js';
+import { ARBOL, MARCAS_NUEVAS, LINEAS } from './nav.js';
 import { aplicarEditorial } from '../data/editorial.js';
 
 // contenido rescatado + correcciones de la revisión del 12-nov (src/data/correcciones.js)
@@ -154,6 +155,33 @@ const recorreCbps = (b) => {
   (b.a || []).forEach(recorreCbps); (b.body || []).forEach(recorreCbps);
 };
 for (const p of Object.values(PAGINAS)) { p.lead = conCbps(p.lead); p.desc = conCbps(p.desc); (p.sections || []).forEach(recorreCbps); (p.faqs || []).forEach(recorreCbps); }
+// «Auditoria imagenes SEO.pdf» de CBPS (17-dic, ronda 4, src/data/imagenes-auditoria.json): primero las sustituciones
+// por foto real (por ruta o en todas), luego se retira lo demás. Va aquí para cubrir también correcciones y editorial.
+const usadas = new Set();
+const ajustarImg = (ruta, b) => {
+  const c = IMG_AUDITORIA.cambiar.find((x) => x.src === b.src && (!x.ruta || x.ruta === ruta));
+  if (c) { usadas.add(c); return { ...b, src: c.nuevo, w: c.w, h: c.h, alt: c.alt }; }
+  return IMG_AUDITORIA.quitar[b.src] ? null : b;
+};
+const limpiarBloques = (ruta, lista) => lista.flatMap((b) => {
+  if (!b || typeof b !== 'object') return [b];
+  if (b.t === 'img') { const n = ajustarImg(ruta, b); return n ? [n] : []; }
+  const n = { ...b };
+  for (const k of ['body', 'a']) if (Array.isArray(n[k])) n[k] = limpiarBloques(ruta, n[k]);
+  return [n];
+});
+for (const p of Object.values(PAGINAS)) {
+  if (p.media) p.media = ajustarImg(p.ruta, p.media);
+  p.sections = (p.sections || []).map((s) => ({ ...s, body: limpiarBloques(p.ruta, s.body || []) }));
+  if (IMG_AUDITORIA.noindex.includes(p.ruta)) p.noindex = true;
+}
+for (const c of IMG_AUDITORIA.cambiar) if (!usadas.has(c)) console.warn(`imágenes ronda 4: sin uso ${c.img} ${c.ruta || ''}`);
+// §25: convertidores ABB (variadores de motor) fuera de menús y listados hasta que CBPS corrija el enfoque; la página
+// sigue servida con noindex. No enumerable en ARBOL: sale de hijos() y hermanos(), pero migas() la sigue encontrando.
+for (const r of IMG_AUDITORIA.fueraMenu) {
+  for (const l of LINEAS) for (const h of [l, ...l.hijos]) if (Array.isArray(h.hijos)) h.hijos = h.hijos.filter((k) => k.ruta !== r);
+  if (ARBOL[r]) Object.defineProperty(ARBOL, r, { value: ARBOL[r], enumerable: false, configurable: true, writable: true });
+}
 
 // nombre corto para menús y migas
 for (const r of Object.keys(PAGINAS)) if (!ARBOL[r] && !r.startsWith('/blog/')) ARBOL[r] = { nombre: PAGINAS[r].h1, padre: '/' };
