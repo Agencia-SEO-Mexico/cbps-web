@@ -1,0 +1,242 @@
+{
+ "nota": "Ronda 4 de imágenes (17-dic, «Auditoria imagenes SEO.pdf» de CBPS). Lo aplica src/lib/paginas.js al final: cambiar (por ruta o en todas) va antes que quitar. Reversible: borrar este fichero.",
+ "quitar": {
+  "2025_06_ingeniero-y-familia.webp": "IMG-042",
+  "2026_05_instalacion-electrtica-correcta.webp": "IMG-084",
+  "2026_05_imagen-para-seccion-proteccion-de-cc.webp": "IMG-083",
+  "2026_05_recursos-estrella--300x300.webp": "IMG-095",
+  "2026_05_factor-humano-300x300.webp": "IMG-082",
+  "2026_10_centros-de-datos-y-automatizacion.webp": "IMG-211",
+  "2026_10_calcula-tu-consumo.webp": "IMG-208",
+  "2026_05_cbps-8-may-2026-11_30_55-a-m.webp": "IMG-080",
+  "2026_08_baterias-de-arranque-como-funcionan.webp": "IMG-133",
+  "2026_08_baterias-de-arranque.webp": "IMG-132",
+  "2026_08_diferencias-de-baterias-arranque-y-respaldo.webp": "IMG-137",
+  "2026_08_diferentes-baterias-1.webp": "IMG-138",
+  "2026_04_recursos-estrella--e1776485227801.webp": "IMG-071",
+  "2026_04_cbps-22-abr-2026-14_08_23.webp": "IMG-060",
+  "2026_04_ups-eaton.webp": "IMG-073",
+  "2026_08_baterias-america-aplicaciones-1-e1786560532557.webp": "IMG-128",
+  "2026_08_baterias-america-aplicaciones-2-e1786662254201.webp": "IMG-129",
+  "2026_08_baterias-america-aplicaciones-e1786558182985.webp": "IMG-130",
+  "2024_10_robotics-01.webp": "IMG-034",
+  "2024_10_robotics-06-1.webp": "IMG-035",
+  "2026_02_9.webp": "IMG-046",
+  "2026_03_condiciones-reales.webp": "IMG-047",
+  "2026_03_soliciones-optimas.webp": "IMG-050",
+  "2026_03_tu-operacion-png.webp": "IMG-051",
+  "2026_03_validacion.webp": "IMG-052",
+  "2026_04_suminitro-garantizado.webp": "IMG-072",
+  "2026_04_inegi-288x300.webp": "IMG-063",
+  "2026_07_aplicaciones-baterias-eaton.webp": "IMG-098",
+  "2026_07_miniseccion.webp": "IMG-114",
+  "2026_05_cbps-22-may-2026-01_47_17-p-m-e1779744586282-300x194.webp": "IMG-076",
+  "2026_05_inv-12-100-e1779744531135-300x270.webp": "IMG-085",
+  "2026_05_inv12-12-e1779744163667-300x208.webp": "IMG-087",
+  "2026_05_inv12-5-0-e1779744230107-300x214.webp": "IMG-090",
+  "2026_05_inv12-75-e1779747443946-300x256.webp": "— (no listada)",
+  "2026_08_cbps-18-ago-2026-04_19_44-p-m.webp": "IMG-136",
+  "2026_09_convertidor-de-frecuencia.webp": "IMG-157",
+  "2026_10_abb-acs180---convertidores-para-maquinaria.webp": "IMG-193",
+  "2026_10_acs580---convertidores-de-proposito-general-abb.webp": "IMG-198",
+  "2026_10_acs880---convertidores-industriales-abb.webp": "IMG-199",
+  "2026_10_ach580---convertidores-para-hvac-abb.webp": "IMG-196",
+  "2026_10_acq580---convertidores-para-agua-y-aguas-residuales-abb.webp": "IMG-197",
+  "2026_10_aplicaciones-de-un-convertidor-de-frecuencia.webp": "IMG-203",
+  "2026_10_energia-inteligente-para-tu-hogar.webp": "IMG-216",
+  "2026_10_inversor-powest-png.webp": "IMG-228",
+  "2026_09_accidente-de-produccion-e1790787614315.webp": "IMG-151",
+  "2026_09_una-planta-cbps-protege.webp": "IMG-187",
+  "2026_09_data.webp": "IMG-159",
+  "2026_09_aplicaciones-de-planta-planelec-1-e1790744452698.webp": "IMG-154",
+  "2026_09_infografia-seleccion-dereguladores.webp": "IMG-167",
+  "2026_10_industria.webp": "IMG-226",
+  "2026_10_centro-de-datos.webp": "IMG-210",
+  "2026_10_equipo-medico-y-laboratorios-e1793119150388.webp": "IMG-217",
+  "2026_10_oficinas-y-espacios-comerciales.webp": "IMG-232",
+  "2026_09_data-center.webp": "IMG-160",
+  "2026_09_oficinas-y-edificios.webp": "IMG-175",
+  "2026_09_hospitales.webp": "IMG-164",
+  "2026_09_seccion-ups-diferentes-tecnologias-1-e1789694616339.webp": "IMG-185",
+  "2026_09_tipos-de-ups-e1788307614866.webp": "IMG-186",
+  "2026_09_aplicaciones-p-ups.webp": "IMG-155",
+  "2026_10_aplicaciones-queprotege-un-ups.webp": "IMG-204",
+  "2026_10_proyectos-industriales-industronic.webp": "IMG-237",
+  "2024_08_industria.webp": "IMG-020",
+  "2024_08_industria-e1726269486876.webp": "IMG-021",
+  "2024_08_screenshot-www-sistemaups-mx-2024-08-22-18_37_35.webp": "IMG-028",
+  "2024_04_thumbnails-cbps-modelo-ups-1080x675.webp": "IMG-015",
+  "2024_08_thumbnails-cbps-formulas-electricas-para-instalaciones-1080x675.webp": "IMG-029",
+  "2024_11_pasos-a-seguir.webp": "IMG-040"
+ },
+ "cambiar": [
+  {
+   "img": "IMG-094",
+   "src": "2026_05_planta-de-emergencia-300x300.webp",
+   "ruta": null,
+   "nuevo": "2026_02_planta-cbps-instalada.webp",
+   "w": 1100,
+   "h": 619,
+   "alt": "Planta de emergencia CBPS en una instalación industrial"
+  },
+  {
+   "img": "IMG-097",
+   "src": "2026_05_ups-300x300.webp",
+   "ruta": null,
+   "nuevo": "2026_10_ups-abb-megaflex.webp",
+   "w": 800,
+   "h": 800,
+   "alt": "UPS trifásico ABB MegaFlex"
+  },
+  {
+   "img": "—",
+   "src": "2026_05_baterias-icon-300x300.webp",
+   "ruta": null,
+   "nuevo": "2026_04_csb-baterias-ups.webp",
+   "w": 500,
+   "h": 333,
+   "alt": "Baterías CSB para sistemas UPS"
+  },
+  {
+   "img": "IMG-074",
+   "src": "2026_05_aap-300x300.webp",
+   "ruta": null,
+   "nuevo": "2026_10_vertiv-aire-precision.webp",
+   "w": 447,
+   "h": 447,
+   "alt": "Unidad de aire acondicionado de precisión Vertiv"
+  },
+  {
+   "img": "IMG-250",
+   "src": "2026_10_soluciones-de-climatizacion-industrial.webp",
+   "ruta": null,
+   "nuevo": "2026_10_vertiv-aire-precision.webp",
+   "w": 447,
+   "h": 447,
+   "alt": "Unidad de aire acondicionado de precisión Vertiv"
+  },
+  {
+   "img": "IMG-088",
+   "src": "2026_05_inv12-18-768x768-1-e1779744886916-300x244.webp",
+   "ruta": null,
+   "nuevo": "2026_12_invermexa-inv12-18.webp",
+   "w": 600,
+   "h": 583,
+   "alt": "Batería Invermexa INV12-18 de 12 V y 18 Ah"
+  },
+  {
+   "img": "IMG-089",
+   "src": "2026_05_inv12-26-e1779744835143-300x199.webp",
+   "ruta": null,
+   "nuevo": "2026_12_invermexa-inv12-26.webp",
+   "w": 219,
+   "h": 168,
+   "alt": "Batería Invermexa INV12-26 de 12 V y 26 Ah"
+  },
+  {
+   "img": "IMG-092",
+   "src": "2026_05_inv12-7s-e1779737182230-300x195.webp",
+   "ruta": null,
+   "nuevo": "2026_12_invermexa-inv12-7s.webp",
+   "w": 420,
+   "h": 311,
+   "alt": "Batería Invermexa INV12-7S de 12 V y 7 Ah"
+  },
+  {
+   "img": "IMG-093",
+   "src": "2026_05_inv12-9-0-e1779745123380-300x213.webp",
+   "ruta": null,
+   "nuevo": "2026_12_invermexa-inv12-9.webp",
+   "w": 242,
+   "h": 172,
+   "alt": "Batería Invermexa INV12-9.0 de 12 V y 9 Ah"
+  },
+  {
+   "img": "IMG-096",
+   "src": "2026_05_soluciones-invermexa.webp",
+   "ruta": null,
+   "nuevo": "2026_05_baterias-invermexa-linea.webp",
+   "w": 440,
+   "h": 373,
+   "alt": "Baterías Invermexa selladas de plomo-ácido"
+  },
+  {
+   "img": "IMG-159",
+   "src": "2026_09_data.webp",
+   "ruta": "/productos/plantas-de-emergencia/generac/",
+   "nuevo": "2024_08_planta-generac-abierta.webp",
+   "w": 1080,
+   "h": 700,
+   "alt": "Planta de emergencia Generac abierta"
+  },
+  {
+   "img": "IMG-162",
+   "src": "2026_09_edificios.webp",
+   "ruta": null,
+   "nuevo": "2024_08_planta-generac-caseta.webp",
+   "w": 1080,
+   "h": 700,
+   "alt": "Planta de emergencia Generac con caseta"
+  },
+  {
+   "img": "IMG-204",
+   "src": "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "ruta": "/productos/ups/abb/",
+   "nuevo": "2026_10_ups-abb-megaflex.webp",
+   "w": 800,
+   "h": 800,
+   "alt": "UPS trifásico ABB MegaFlex"
+  },
+  {
+   "img": "IMG-204",
+   "src": "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "ruta": "/productos/ups/powest/",
+   "nuevo": "2026_10_ups-powest-torre-rack.webp",
+   "w": 380,
+   "h": 380,
+   "alt": "UPS Powest en torre y en rack"
+  },
+  {
+   "img": "IMG-204",
+   "src": "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "ruta": "/productos/ups/industronic/",
+   "nuevo": "2026_10_ups-industronic-rack.webp",
+   "w": 554,
+   "h": 364,
+   "alt": "UPS Industronic para rack"
+  },
+  {
+   "img": "IMG-204",
+   "src": "2026_10_aplicaciones-queprotege-un-ups.webp",
+   "ruta": "/productos/ups/vertiv/",
+   "nuevo": "2026_10_ups-vertiv-liebert-gxt5.webp",
+   "w": 500,
+   "h": 500,
+   "alt": "UPS Vertiv Liebert GXT5"
+  },
+  {
+   "img": "IMG-192",
+   "src": "2026_10_9px8ksp.webp",
+   "ruta": null,
+   "nuevo": "2026_10_ups-eaton-9px.webp",
+   "w": 500,
+   "h": 500,
+   "alt": "UPS Eaton 9PX"
+  },
+  {
+   "img": "IMG-020",
+   "src": "2024_08_industria.webp",
+   "ruta": "/servicios/renta-de-plantas-de-emergencia/",
+   "nuevo": "2026_02_planta-cbps-instalada.webp",
+   "w": 1100,
+   "h": 619,
+   "alt": "Planta de emergencia CBPS en una instalación industrial"
+  }
+ ],
+ "noindex": [
+  "/productos/convertidores-de-frecuencia/abb/"
+ ],
+ "fueraMenu": [
+  "/productos/convertidores-de-frecuencia/abb/"
+ ]
+}

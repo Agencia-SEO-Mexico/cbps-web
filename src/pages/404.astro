@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Cotizar from '../components/Cotizar.astro';
 import { u } from '../lib/site.js';
 import { LINEAS, SERVICIOS } from '../lib/nav.js';
+import '../lib/paginas.js'; // aplica los ajustes de menú (imagenes-auditoria.json) también aquí
 ---
 <Base title="Página no encontrada" desc="La página que buscas no existe o cambió de dirección." ruta="/404/" noindex>
   <section class="wrap" style="padding-block:72px 96px">
